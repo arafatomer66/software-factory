@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The idea | Software Factory</title>
+<meta name="description" content="What changes when you build the factory and not the product">
+<meta property="og:title" content="The idea | Software Factory">
+<meta property="og:description" content="What changes when you build the factory and not the product">
+<meta property="og:image" content="https://arafatomer66.github.io/software-factory/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top"><nav class="wrap" aria-label="Main"><a class="brand" href="../index.html">Software Factory</a><a href="../index.html#how">How it works</a><a href="../index.html#setup">Set up</a><a href="../index.html#cost">Cost</a><a href="../guide/01-the-idea.html" aria-current="page">Guide</a><a href="https://github.com/arafatomer66/software-factory">GitHub</a></nav></header>
+<main><div class="wrap doc"><nav class="side" aria-label="Guide"><a href="01-the-idea.html" aria-current=page>1. The idea</a><a href="02-the-line.html">2. The line</a><a href="03-the-checks.html">3. The checks</a><a href="04-when-agents-get-stuck.html">4. When agents get stuck</a><a href="05-use-it-on-your-app.html">5. Use it on your app</a></nav><article><h1 id="1-the-idea">1. The idea</h1>
+<p>Normally you get a bug, you fix it, you test it, you ship it. In a factory, agents do those steps and you build the line they work on.</p>
+<p>The one habit that changes everything: <strong>when the output is bad, fix the factory and not just the code.</strong></p>
+<p>Say an agent stores a list as a JSON string in your SQL database. You could fix that one column. Better, you add a rule to <code>CLAUDE.md</code>, or a check that fails the next time it happens. Now that mistake is gone for every future ticket.</p>
+<h2 id="what-agents-do-what-you-do">What agents do, what you do</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Agents</th>
+<th>You</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sort reports and drop duplicates</td>
+<td>Decide what's worth building</td>
+</tr>
+<tr>
+<td>Reproduce bugs, write tickets</td>
+<td>Set the rules and the architecture</td>
+</tr>
+<tr>
+<td>Write the fix and its test</td>
+<td>Review changes that can do real damage</td>
+</tr>
+<tr>
+<td>First review, first round of QA</td>
+<td>Work out why an agent got stuck</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="three-things-to-remember">Three things to remember</h2>
+<ol>
+<li><strong>Agents guess, checks don't.</strong> Surround every agent with checks that give the same answer every time.</li>
+<li><strong>Review by damage, not by size.</strong> One line in the payment code needs you. Forty lines in a settings page may not.</li>
+<li><strong>Think two steps ahead.</strong> The question isn't whether this pattern is fine here. It's what happens when agents copy it a hundred times.</li>
+</ol>
+<h2 id="what-it-wont-do">What it won't do</h2>
+<p>It won't tell you what to build, and it won't rescue a messy codebase. Agents work best in small modules with clear borders, same as people. If your tests are thin, start there.</p>
+<p>Next: <a href="02-the-line.html">The line</a></p></article></div></main>
+<footer><div class="wrap">The idea comes from <a href="https://www.youtube.com/watch?v=WOhJflEz3mY">software factory explained by a Senior Engineer</a> by theSeniorDev. This project isn't connected to them. <a href="https://github.com/arafatomer66/software-factory/blob/main/LICENSE">MIT license</a>.</div></footer>
+</body>
+</html>

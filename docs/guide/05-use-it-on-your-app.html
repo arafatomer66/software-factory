@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use it on your app | Software Factory</title>
+<meta name="description" content="Every setting, and what to watch for">
+<meta property="og:title" content="Use it on your app | Software Factory">
+<meta property="og:description" content="Every setting, and what to watch for">
+<meta property="og:image" content="https://arafatomer66.github.io/software-factory/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top"><nav class="wrap" aria-label="Main"><a class="brand" href="../index.html">Software Factory</a><a href="../index.html#how">How it works</a><a href="../index.html#setup">Set up</a><a href="../index.html#cost">Cost</a><a href="../guide/01-the-idea.html" aria-current="page">Guide</a><a href="https://github.com/arafatomer66/software-factory">GitHub</a></nav></header>
+<main><div class="wrap doc"><nav class="side" aria-label="Guide"><a href="01-the-idea.html">1. The idea</a><a href="02-the-line.html">2. The line</a><a href="03-the-checks.html">3. The checks</a><a href="04-when-agents-get-stuck.html">4. When agents get stuck</a><a href="05-use-it-on-your-app.html" aria-current=page>5. Use it on your app</a></nav><article><h1 id="5-use-it-on-your-app">5. Use it on your app</h1>
+<h2 id="set-it-up">Set it up</h2>
+<p>The five steps are in the <a href="../index.html#setup">README</a>. These are the settings in <code>factory.json</code>:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>source_dir</code></td>
+<td>Where your code lives. The Python checks look here</td>
+</tr>
+<tr>
+<td><code>blast_radius</code></td>
+<td>File patterns and their risk. The first match wins</td>
+</tr>
+<tr>
+<td><code>default_radius</code></td>
+<td>Risk for every file you didn't list. Keep it <code>high</code></td>
+</tr>
+<tr>
+<td><code>auto_merge</code></td>
+<td>Risk levels that ship without you. Start with <code>[]</code></td>
+</tr>
+<tr>
+<td><code>protected</code></td>
+<td>Files agents may not change</td>
+</tr>
+<tr>
+<td><code>max_attempts</code></td>
+<td>Tries before a person takes over</td>
+</tr>
+<tr>
+<td><code>max_complexity</code></td>
+<td>How tangled one function may get</td>
+</tr>
+<tr>
+<td><code>models</code></td>
+<td>Which model does which job</td>
+</tr>
+<tr>
+<td><code>regression_test</code></td>
+<td>Where the new test for each ticket goes</td>
+</tr>
+</tbody>
+</table></div>
+<p>And under <code>commands</code>, where only <code>tests</code> and <code>regression</code> are required:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>When it runs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>setup</code></td>
+<td>Every time a new copy of the code is made, for example <code>npm install</code></td>
+</tr>
+<tr>
+<td><code>lint</code></td>
+<td>On every attempt</td>
+</tr>
+<tr>
+<td><code>tests</code></td>
+<td>On every attempt, and on staging</td>
+</tr>
+<tr>
+<td><code>regression</code></td>
+<td>On the new test, against old and new code. Use <code>{file}</code> or <code>{module}</code> for its name</td>
+</tr>
+<tr>
+<td><code>smoke</code></td>
+<td>On staging</td>
+</tr>
+<tr>
+<td><code>rules</code></td>
+<td>On high risk changes</td>
+</tr>
+<tr>
+<td><code>preview</code></td>
+<td>Before and after, and for the QA agent to look at</td>
+</tr>
+</tbody>
+</table></div>
+<p>The complexity, duplicate and dead code checks only read Python. Dead code is matched by name, so functions a framework calls for you (routes, for example) will look unused. Set <code>source_dir</code> to a folder without those, or change <code>static_problems</code> in <code>gates.py</code>.</p>
+<h2 id="stay-safe">Stay safe</h2>
+<ul>
+<li>It works on a copy, removes the git remote and never pushes. Released changes sit on the copy's <code>main</code>, and you decide how they get back to your repo.</li>
+<li>Agents can only read and edit files. They get no shell, web or MCP servers.</li>
+<li><strong>But your tests run code an agent wrote, on your machine.</strong> For anything beyond the demo, run the whole factory in a container with no production keys.</li>
+<li>Never give agents real customer data. Take a few heavy users, remove names and emails, and swap their text for filler of the same length.</li>
+</ul>
+<h2 id="a-build-order-for-a-real-team">A build order for a real team</h2>
+<ol>
+<li>A clear <code>CLAUDE.md</code>.</li>
+<li>The checks: lint, types, duplicates, dead code.</li>
+<li>End to end tests for the few flows that make you money.</li>
+<li>One command that starts the whole app with safe data.</li>
+<li>An implementer agent on small bugs. You merge everything.</li>
+<li>The AI reviewer, and before and after screenshots.</li>
+<li>Triage and refinement, connected to where your reports come in.</li>
+<li>Auto merge, last, and only for low blast radius.</li>
+</ol>
+<p>Agents come fifth on purpose. Without the checks they only make mistakes faster.</p>
+<p>Keep payments, login, database changes and anything that deletes data with a person.</p></article></div></main>
+<footer><div class="wrap">The idea comes from <a href="https://www.youtube.com/watch?v=WOhJflEz3mY">software factory explained by a Senior Engineer</a> by theSeniorDev. This project isn't connected to them. <a href="https://github.com/arafatomer66/software-factory/blob/main/LICENSE">MIT license</a>.</div></footer>
+</body>
+</html>

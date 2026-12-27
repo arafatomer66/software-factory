@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When agents get stuck | Software Factory</title>
+<meta name="description" content="Limits, the kill switch, and learning from failures">
+<meta property="og:title" content="When agents get stuck | Software Factory">
+<meta property="og:description" content="Limits, the kill switch, and learning from failures">
+<meta property="og:image" content="https://arafatomer66.github.io/software-factory/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top"><nav class="wrap" aria-label="Main"><a class="brand" href="../index.html">Software Factory</a><a href="../index.html#how">How it works</a><a href="../index.html#setup">Set up</a><a href="../index.html#cost">Cost</a><a href="../guide/01-the-idea.html" aria-current="page">Guide</a><a href="https://github.com/arafatomer66/software-factory">GitHub</a></nav></header>
+<main><div class="wrap doc"><nav class="side" aria-label="Guide"><a href="01-the-idea.html">1. The idea</a><a href="02-the-line.html">2. The line</a><a href="03-the-checks.html">3. The checks</a><a href="04-when-agents-get-stuck.html" aria-current=page>4. When agents get stuck</a><a href="05-use-it-on-your-app.html">5. Use it on your app</a></nav><article><h1 id="4-when-agents-get-stuck">4. When agents get stuck</h1>
+<p>It happens with every model. The agent fixes one thing, breaks another, goes back, and burns your budget in a circle. You need hard limits.</p>
+<ul>
+<li><strong>Attempts.</strong> Three tries, then it goes to a person. Set <code>max_attempts</code> in <code>factory.json</code>.</li>
+<li><strong>Money.</strong> Each agent call has a dollar limit. Set it with <code>--budget</code>.</li>
+<li><strong>Time.</strong> Agent calls and checks have a timeout.</li>
+<li><strong>Kill switch.</strong> <code>python3 -m factory stop</code> lets the current call finish and starts nothing new.</li>
+</ul>
+<h2 id="see-it-happen">See it happen</h2>
+<p>Run the demo and look at T-006. The bug is simple, the tax is a cent too low, and the recorded agent still fails three ways:</p>
+<ol>
+<li>It writes a test that also passes on the old code.</li>
+<li>It adds a new helper and never uses it.</li>
+<li>It edits an old test to make the problem go away.</li>
+</ol>
+<p>Each one is caught by a different check, then the ticket lands on your desk.</p>
+<h2 id="what-you-do-next">What you do next</h2>
+<p>Don't just fix the bug. Ask why the agent couldn't:</p>
+<ul>
+<li>Was something missing from <code>CLAUDE.md</code>?</li>
+<li>Was the ticket vague, or really two tickets?</li>
+<li>Is that part of the code too tangled for anybody?</li>
+<li>Could a check have said it sooner, or more clearly?</li>
+</ul>
+<p>Then change one thing in the factory. The <a href="https://github.com/arafatomer66/software-factory/blob/main/templates/stuck-agent-review.md">stuck agent review</a> takes ten minutes.</p>
+<h2 id="watch-for-clusters">Watch for clusters</h2>
+<p><code>python3 -m factory status</code> shows which files change most. If the same file keeps coming up, stop patching it. That's usually a design problem, and it's the kind of work you now have time for.</p>
+<p>Next: <a href="05-use-it-on-your-app.html">Use it on your app</a></p></article></div></main>
+<footer><div class="wrap">The idea comes from <a href="https://www.youtube.com/watch?v=WOhJflEz3mY">software factory explained by a Senior Engineer</a> by theSeniorDev. This project isn't connected to them. <a href="https://github.com/arafatomer66/software-factory/blob/main/LICENSE">MIT license</a>.</div></footer>
+</body>
+</html>

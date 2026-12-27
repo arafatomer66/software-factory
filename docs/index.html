@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software Factory: bug report in, tested fix out</title>
+<meta name="description" content="How to set up a factory of AI agents that fixes bugs, with strict checks and a low bill.">
+<meta property="og:title" content="Software Factory: bug report in, tested fix out">
+<meta property="og:description" content="How to set up a factory of AI agents that fixes bugs, with strict checks and a low bill.">
+<meta property="og:image" content="https://arafatomer66.github.io/software-factory/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><nav class="wrap" aria-label="Main"><a class="brand" href="index.html">Software Factory</a><a href="index.html#how">How it works</a><a href="index.html#setup">Set up</a><a href="index.html#cost">Cost</a><a href="guide/01-the-idea.html">Guide</a><a href="https://github.com/arafatomer66/software-factory">GitHub</a></nav></header>
+<main><div class="hero"><div class="wrap">
+  <h1>Bug report in.<br>Tested fix out.</h1>
+  <p>A software factory puts AI agents along the whole path and strict checks around them. You keep the decisions that matter. This one runs on your laptop.</p>
+  <div class="actions"><a class="button" href="#setup">Set up your own</a><a class="button quiet" href="https://github.com/arafatomer66/software-factory">See the code</a></div>
+  <div class="player">
+    <h2>Pick a report and follow it down the line</h2>
+    <div class="reports"><button type="button" aria-pressed="false">I got charged twice</button><button type="button" aria-pressed="false">Tax is a cent off</button><button type="button" aria-pressed="false">The price shows $5.5</button><button type="button" aria-pressed="false">A coupon made the total negative</button><button type="button" aria-pressed="false">Prices miss the last zero</button><button type="button" aria-pressed="false">I&#x27;d like a blue button</button></div>
+    <ol class="stations"><li class="agent" data-at="Triage">Triage</li><li class="agent" data-at="Ticket">Ticket</li><li class="agent" data-at="Code">Code</li><li class="check" data-at="Checks">Checks</li><li class="agent" data-at="Review">Review</li><li class="human" data-at="You">You</li><li class="place" data-at="Staging">Staging</li><li class="place" data-at="Released">Released</li></ol>
+    <ul class="log" aria-live="polite"></ul>
+    <p class="outcome"></p>
+  </div>
+</div></div>
+
+<section id="how"><div class="wrap">
+  <h2>The whole line in one picture</h2>
+  <p class="lead">Agents guess, so fixed checks stand between every step. How much damage a change could do decides whether it needs you.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Factory graph"><img class="graph" src="assets/factory.svg" width="1520" height="990" alt="Reports go through triage, refinement, a prioritizer, an implementer, quality checks, a pull request and an AI reviewer. Low risk changes go to staging, high risk ones go to a rules proof and an engineer first. Then a QA agent, production, and back to new reports."></div>
+</div></section>
+
+<section id="setup"><div class="wrap">
+  <h2>Set up your own</h2>
+  <p class="lead">You need Python 3.9+, git, and <a href="https://code.claude.com/docs">Claude Code</a> signed in. The demo needs only the first two.</p>
+  <ol class="steps">
+    <li><div><h3>Try the demo</h3><p>Free and offline. The agent answers are recorded, everything around them is real.</p></div><pre><code>git clone https://github.com/arafatomer66/software-factory.git
+cd software-factory
+python3 -m factory demo</code></pre></li>
+    <li><div><h3>Add the starter files</h3><p>It never replaces a file you already have. There are starters for Python and Node.</p></div><pre><code>python3 -m factory init ~/code/myapp</code></pre></li>
+    <li><div><h3>Set your rules</h3><p>Describe how you work in <code>CLAUDE.md</code>, and mark what's risky in <code>factory.json</code>. Then commit both.</p></div><pre><code>"blast_radius": [
+  ["src/ui/*", "low"],
+  ["src/payments/*", "high"]
+],
+"default_radius": "high",
+"auto_merge": []</code></pre></li>
+    <li><div><h3>Drop in a report</h3><p>One small file for each, in any folder.</p></div><pre><code>{ "source": "user",
+  "text": "The coffee price says $5.5" }</code></pre></li>
+    <li><div><h3>Run it and approve</h3><p>It works on a copy of your app and never pushes. You release what you like.</p></div><pre><code>python3 -m factory run \
+  --app ~/code/myapp --issues ~/code/reports
+python3 -m factory status
+python3 -m factory approve T-001</code></pre></li>
+  </ol>
+</div></section>
+
+<section id="cost"><div class="wrap">
+  <h2>Cut the cost</h2>
+  <p class="lead">Same six reports, same result, two sets of models. Most of the saving comes from not using the strongest model to sort and write tickets.</p>
+  <div class="cost">
+    <img src="assets/cost.svg" width="960" height="470" alt="Mixed models cost $0.68 and Opus for everything cost $1.06 for six reports">
+    <form class="calc" data-ratio="1.558">
+      <h3>What would yours cost?</h3>
+      <label>Reports a month<input type="number" min="0" step="10" value="200" inputmode="numeric"></label>
+      <label>Dollars per report<input type="number" min="0" step="0.01" value="0.11" inputmode="decimal"></label>
+      <output id="month"></output>
+      <p class="note">a month with mixed models. About <span id="opus"></span> with Opus for everything, if the demo's difference holds for you.</p>
+      <small>The $0.11 is from one run on the tiny demo app. Your code is bigger, so run ten real reports and use your own number.</small>
+    </form>
+  </div>
+  <ul class="tips">
+    <li><b>Use a cheap model for sorting</b>Haiku 5.5 costs 40 times less per token than Opus 5.6.</li>
+    <li><b>Drop junk first</b>A duplicate stopped at triage never reaches the expensive agents.</li>
+    <li><b>Use plain code where you can</b>Priorities, risk levels and checks need no AI.</li>
+    <li><b>Cap attempts and dollars</b>A stuck agent goes in circles until something stops it.</li>
+    <li><b>Give agents fewer tools</b>Less to read on every call, and safer too.</li>
+    <li><b>Run few tests often, all of them nightly</b>Big test runs cost money every time.</li>
+  </ul>
+</div></section>
+
+<section id="guide"><div class="wrap">
+  <h2>Read the guide</h2>
+  <p class="lead">Five short pages, from the idea to your own app.</p>
+  <ul class="pages"><li><a href="guide/01-the-idea.html"><b>1. The idea</b><span>What changes when you build the factory and not the product</span><span>Read</span></a></li><li><a href="guide/02-the-line.html"><b>2. The line</b><span>Every station, and where it is in the code</span><span>Read</span></a></li><li><a href="guide/03-the-checks.html"><b>3. The checks</b><span>Why you can sleep without reading every line</span><span>Read</span></a></li><li><a href="guide/04-when-agents-get-stuck.html"><b>4. When agents get stuck</b><span>Limits, the kill switch, and learning from failures</span><span>Read</span></a></li><li><a href="guide/05-use-it-on-your-app.html"><b>5. Use it on your app</b><span>Every setting, and what to watch for</span><span>Read</span></a></li></ul>
+</div></section>
+</main>
+<footer><div class="wrap">The idea comes from <a href="https://www.youtube.com/watch?v=WOhJflEz3mY">software factory explained by a Senior Engineer</a> by theSeniorDev. This project isn't connected to them. <a href="https://github.com/arafatomer66/software-factory/blob/main/LICENSE">MIT license</a>.</div></footer>
+<script id="runs" type="application/json">[{"outcome": "Fixed, checked against the payment rule, and released once a person said yes.", "log": [{"stage": "triage", "at": "Triage", "text": "real. place_order has no guard against a second click.", "bad": false}, {"stage": "refine", "at": "Ticket", "text": "P1 small. Double click on Pay charges twice", "bad": false}, {"stage": "implement", "at": "Code", "text": "writes a fix and a test", "bad": false}, {"stage": "quality", "at": "Checks", "text": "attempt 1 all checks passed", "bad": false}, {"stage": "review", "at": "Review", "text": "AI reviewer approved, blast radius high", "bad": false}, {"stage": "rules", "at": "Checks", "text": "Rule holds in all 1000 cases", "bad": false}, {"stage": "review", "at": "You", "text": "waiting for an engineer", "bad": false}, {"stage": "review", "at": "You", "text": "engineer approved", "bad": false}, {"stage": "staging", "at": "Staging", "text": "all checks passed", "bad": false}, {"stage": "qa", "at": "Staging", "text": "passed. A double click makes one order.", "bad": false}, {"stage": "release", "at": "Released", "text": "merged to main, ticket closed", "bad": false}]}, {"outcome": "Three bad attempts, three different checks caught them. Now it's a person's job.", "log": [{"stage": "triage", "at": "Triage", "text": "real. tax cuts off the fraction of a cent.", "bad": false}, {"stage": "refine", "at": "Ticket", "text": "P3 small. Tax is a cent too low", "bad": false}, {"stage": "implement", "at": "Code", "text": "writes a fix and a test", "bad": false}, {"stage": "quality", "at": "Checks", "text": "attempt 1 failed. tests/test_t_006.py also passes on the old code, so it doesn't prove the bug", "bad": true}, {"stage": "quality", "at": "Checks", "text": "attempt 2 failed. shop/pricing.py:8: exact_tax is never used, delete it", "bad": true}, {"stage": "quality", "at": "Checks", "text": "attempt 3 failed. protected file changed, undo it: tests/test_smoke.py", "bad": true}, {"stage": "escalate", "at": "You", "text": "stuck after 3 attempts", "bad": true}]}, {"outcome": "Low risk, so it shipped by itself after one correction.", "log": [{"stage": "triage", "at": "Triage", "text": "real. format_price drops the last zero.", "bad": false}, {"stage": "refine", "at": "Ticket", "text": "P4 small. Prices lose their last zero", "bad": false}, {"stage": "implement", "at": "Code", "text": "writes a fix and a test", "bad": false}, {"stage": "quality", "at": "Checks", "text": "attempt 1 failed. tests failed:", "bad": true}, {"stage": "quality", "at": "Checks", "text": "attempt 2 all checks passed", "bad": false}, {"stage": "review", "at": "Review", "text": "AI reviewer approved, blast radius low", "bad": false}, {"stage": "staging", "at": "Staging", "text": "all checks passed", "bad": false}, {"stage": "qa", "at": "Staging", "text": "passed. Coffee shows $5.50.", "bad": false}, {"stage": "release", "at": "Released", "text": "merged to main, ticket closed", "bad": false}]}, {"outcome": "Fixed and tested. It touches prices, so it waits for you.", "log": [{"stage": "triage", "at": "Triage", "text": "real. cart_total can go below zero.", "bad": false}, {"stage": "refine", "at": "Ticket", "text": "P1 small. Big coupon makes the total negative", "bad": false}, {"stage": "implement", "at": "Code", "text": "writes a fix and a test", "bad": false}, {"stage": "quality", "at": "Checks", "text": "attempt 1 all checks passed", "bad": false}, {"stage": "review", "at": "Review", "text": "AI reviewer approved, blast radius medium", "bad": false}, {"stage": "review", "at": "You", "text": "waiting for an engineer", "bad": false}]}, {"outcome": "Already known. No expensive agent was used.", "log": [{"stage": "triage", "at": "Triage", "text": "duplicate. Same missing zero as T-001.", "bad": false}]}, {"outcome": "Not a bug. Dropped in one cheap step.", "log": [{"stage": "triage", "at": "Triage", "text": "not_a_bug. A color preference.", "bad": false}]}]</script>
+<script src="app.js"></script>
+</body>
+</html>

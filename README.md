@@ -7,7 +7,7 @@
 ![Measured cost](https://img.shields.io/badge/cost-11%C2%A2%20per%20report-0d1020?style=for-the-badge)
 ![MIT](https://img.shields.io/badge/license-MIT-0d1020?style=for-the-badge)
 
-**[Try it](#try-it-in-a-minute)** &nbsp;·&nbsp; **[How it works](#how-it-works)** &nbsp;·&nbsp; **[Set up your own](#set-up-your-own)** &nbsp;·&nbsp; **[Cut the cost](#cut-the-cost)** &nbsp;·&nbsp; **[Stay safe](#stay-safe)** &nbsp;·&nbsp; **[Guide](#the-guide)**
+**[Website](https://arafatomer66.github.io/software-factory/)** &nbsp;·&nbsp; **[Try it](#try-it-in-a-minute)** &nbsp;·&nbsp; **[How it works](#how-it-works)** &nbsp;·&nbsp; **[Set up your own](#set-up-your-own)** &nbsp;·&nbsp; **[Cut the cost](#cut-the-cost)** &nbsp;·&nbsp; **[Stay safe](#stay-safe)** &nbsp;·&nbsp; **[Guide](#the-guide)**
 
 </div>
 
@@ -199,6 +199,7 @@ demo/          the tiny shop, its six reports and the recorded answers
 guide/         five short pages
 templates/     starter files for your own app
 assets/        the pictures, and the scripts that draw them
+site/          the website source, built into docs/ by site/build.py
 ```
 
 Run the tests with `python3 -m unittest discover -s tests -t .`

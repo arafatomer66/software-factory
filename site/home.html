@@ -1,0 +1,71 @@
+<div class="hero"><div class="wrap">
+  <h1>Bug report in.<br>Tested fix out.</h1>
+  <p>A software factory puts AI agents along the whole path and strict checks around them. You keep the decisions that matter. This one runs on your laptop.</p>
+  <div class="actions"><a class="button" href="#setup">Set up your own</a><a class="button quiet" href="{repo}">See the code</a></div>
+  <div class="player">
+    <h2>Pick a report and follow it down the line</h2>
+    <div class="reports">{buttons}</div>
+    <ol class="stations">{stations}</ol>
+    <ul class="log" aria-live="polite"></ul>
+    <p class="outcome"></p>
+  </div>
+</div></div>
+
+<section id="how"><div class="wrap">
+  <h2>The whole line in one picture</h2>
+  <p class="lead">Agents guess, so fixed checks stand between every step. How much damage a change could do decides whether it needs you.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Factory graph"><img class="graph" src="assets/factory.svg" width="1520" height="990" alt="Reports go through triage, refinement, a prioritizer, an implementer, quality checks, a pull request and an AI reviewer. Low risk changes go to staging, high risk ones go to a rules proof and an engineer first. Then a QA agent, production, and back to new reports."></div>
+</div></section>
+
+<section id="setup"><div class="wrap">
+  <h2>Set up your own</h2>
+  <p class="lead">You need Python 3.9+, git, and <a href="https://code.claude.com/docs">Claude Code</a> signed in. The demo needs only the first two.</p>
+  <ol class="steps">
+    <li><div><h3>Try the demo</h3><p>Free and offline. The agent answers are recorded, everything around them is real.</p></div><pre><code>git clone {repo}.git
+cd software-factory
+python3 -m factory demo</code></pre></li>
+    <li><div><h3>Add the starter files</h3><p>It never replaces a file you already have. There are starters for Python and Node.</p></div><pre><code>python3 -m factory init ~/code/myapp</code></pre></li>
+    <li><div><h3>Set your rules</h3><p>Describe how you work in <code>CLAUDE.md</code>, and mark what's risky in <code>factory.json</code>. Then commit both.</p></div><pre><code>"blast_radius": [
+  ["src/ui/*", "low"],
+  ["src/payments/*", "high"]
+],
+"default_radius": "high",
+"auto_merge": []</code></pre></li>
+    <li><div><h3>Drop in a report</h3><p>One small file for each, in any folder.</p></div><pre><code>{{ "source": "user",
+  "text": "The coffee price says $5.5" }}</code></pre></li>
+    <li><div><h3>Run it and approve</h3><p>It works on a copy of your app and never pushes. You release what you like.</p></div><pre><code>python3 -m factory run \
+  --app ~/code/myapp --issues ~/code/reports
+python3 -m factory status
+python3 -m factory approve T-001</code></pre></li>
+  </ol>
+</div></section>
+
+<section id="cost"><div class="wrap">
+  <h2>Cut the cost</h2>
+  <p class="lead">Same six reports, same result, two sets of models. Most of the saving comes from not using the strongest model to sort and write tickets.</p>
+  <div class="cost">
+    <img src="assets/cost.svg" width="960" height="470" alt="Mixed models cost ${mixed} and Opus for everything cost ${opus} for six reports">
+    <form class="calc" data-ratio="{ratio}">
+      <h3>What would yours cost?</h3>
+      <label>Reports a month<input type="number" min="0" step="10" value="200" inputmode="numeric"></label>
+      <label>Dollars per report<input type="number" min="0" step="0.01" value="{each}" inputmode="decimal"></label>
+      <output id="month"></output>
+      <p class="note">a month with mixed models. About <span id="opus"></span> with Opus for everything, if the demo's difference holds for you.</p>
+      <small>The ${each} is from one run on the tiny demo app. Your code is bigger, so run ten real reports and use your own number.</small>
+    </form>
+  </div>
+  <ul class="tips">
+    <li><b>Use a cheap model for sorting</b>Haiku 5.5 costs 40 times less per token than Opus 5.6.</li>
+    <li><b>Drop junk first</b>A duplicate stopped at triage never reaches the expensive agents.</li>
+    <li><b>Use plain code where you can</b>Priorities, risk levels and checks need no AI.</li>
+    <li><b>Cap attempts and dollars</b>A stuck agent goes in circles until something stops it.</li>
+    <li><b>Give agents fewer tools</b>Less to read on every call, and safer too.</li>
+    <li><b>Run few tests often, all of them nightly</b>Big test runs cost money every time.</li>
+  </ul>
+</div></section>
+
+<section id="guide"><div class="wrap">
+  <h2>Read the guide</h2>
+  <p class="lead">Five short pages, from the idea to your own app.</p>
+  <ul class="pages">{pages}</ul>
+</div></section>
