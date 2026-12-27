@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>90 দিনের প্ল্যান | Software Factory</title>
+<meta name="description" content="ধাপ, gate, আর কখন থামবেন">
+<meta property="og:title" content="90 দিনের প্ল্যান | Software Factory">
+<meta property="og:description" content="ধাপ, gate, আর কখন থামবেন">
+<meta property="og:image" content="https://arafatomer66.github.io/software-factory/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://arafatomer66.github.io/software-factory/guide/08-rollout-90-days.html">
+<link rel="alternate" hreflang="bn" href="https://arafatomer66.github.io/software-factory/bn/guide/08-rollout-90-days.html">
+<link rel="icon" href="../../assets/icon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><nav class="wrap" aria-label="Main"><a class="brand" href="../index.html">Software Factory</a><a href="../index.html#ready">তৈরি?</a><a href="../index.html#plan">90 দিন</a><a href="../index.html#cost">খরচ</a><a href="../index.html#templates">Template</a><a href="../guide/01-the-idea.html" aria-current="page">গাইড</a><a href="https://github.com/arafatomer66/software-factory">GitHub</a><a class="lang" lang="en" hreflang="en" href="../../guide/08-rollout-90-days.html">English</a></nav></header>
+<main><div class="wrap doc"><nav class="side" aria-label="Guide"><a href="01-the-idea.html">1. আইডিয়াটা কী</a><a href="02-are-you-ready.html">2. আপনার কোম্পানি কি তৈরি?</a><a href="03-people.html">3. মানুষ</a><a href="04-the-line.html">4. লাইনটা</a><a href="05-the-checks.html">5. Check গুলো</a><a href="06-risk-and-safety.html">6. রিস্ক আর নিরাপত্তা</a><a href="07-set-it-up-on-github.html">7. GitHub এ বসানো</a><a href="08-rollout-90-days.html" aria-current=page>8. 90 দিনের প্ল্যান</a><a href="09-cost-and-budget.html">9. খরচ আর বাজেট</a><a href="10-measure-it.html">10. মাপা</a><a href="11-when-agents-get-stuck.html">11. Agent আটকে গেলে</a><a href="12-the-working-model.html">12. চালানোর মতো model</a><a href="13-case-study.html">13. Case study: ShareDeal</a></nav><article><h1 id="8-90">8. 90 দিনের প্ল্যান</h1>
+<p>একটা product, একটা টিম, একজন owner। প্রতিটা ধাপের শেষে একটা gate আছে। পার না হলে ওখানেই থাকুন। ধীরে শুরু করলে ক্ষতি সামান্য, তাড়াহুড়ো করলে টিমের বিশ্বাস হারাতে পারেন।</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>ধাপ</th>
+<th>সপ্তাহ</th>
+<th>Agent কী করে</th>
+<th>মানুষ কী করে</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. তৈরি হওয়া</strong></td>
+<td>1 থেকে 3</td>
+<td>কিছুই না</td>
+<td>এখনকার অবস্থা মাপে, নিয়ম, check, রিস্ক পলিসি</td>
+</tr>
+<tr>
+<td><strong>2. প্রথম fix</strong></td>
+<td>4 থেকে 7</td>
+<td>আপনার বাছাই করা ছোট bug ঠিক করে</td>
+<td>বাছাই, review, প্রতিটা নিজে merge</td>
+</tr>
+<tr>
+<td><strong>3. লাইন ভরা</strong></td>
+<td>8 থেকে 11</td>
+<td>সাথে triage, ticket আর প্রথম review</td>
+<td>Ticket এ অনুমতি দেয়, রিস্ক দেখে review করে</td>
+</tr>
+<tr>
+<td><strong>4. সিদ্ধান্ত</strong></td>
+<td>12 থেকে 13</td>
+<td>চলতে থাকে</td>
+<td>শুরুর সাথে মেলায়, তারপর চলবে না থামবে</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1">ধাপ 1: তৈরি হওয়া</h2>
+<ul>
+<li><a href="02-are-you-ready.html">তৈরি কিনা যাচাই</a> করে product বেছে নিন।</li>
+<li>গত মাসটা মাপুন: কয়টা ছোট bug ছিল, একেকটায় কত সময় লেগেছে, কয়টা আবার ফিরে এসেছে। এটা না থাকলে পরে কিছুই প্রমাণ করতে পারবেন না।</li>
+<li><code>CLAUDE.md</code> আর <a href="https://github.com/arafatomer66/software-factory/blob/main/bn/templates/risk-policy.md">রিস্ক পলিসি</a> লিখুন।</li>
+<li>প্রতিটা pull request এ check বসান, মানুষের জন্যও।</li>
+<li>কী আসছে টিমকে বলুন।</li>
+</ul>
+<p><strong>Gate:</strong> এক সপ্তাহ ধরে <code>main</code> এ check বাধ্যতামূলক, আর kill switch কাজ করে।</p>
+<h2 id="2-fix">ধাপ 2: প্রথম fix</h2>
+<ul>
+<li>যে bug এর ঠিক উত্তর পরিষ্কার, সেগুলো দিয়ে শুরু করুন। Payment না, login না।</li>
+<li>দিনে বড়জোর দুই তিনটা, যাতে মানুষ সত্যিই পড়ে।</li>
+<li>প্রথম সপ্তাহ থেকেই <a href="11-when-agents-get-stuck.html">সপ্তাহের 30 মিনিট</a> বসুন।</li>
+<li>কোনো fix বাতিল হলে কেন হলো লিখে রাখুন।</li>
+</ul>
+<p><strong>Gate:</strong> শেষ 20টা fix এর অন্তত 14টা প্রায় যেমন ছিল তেমনই merge হয়েছে, আর একটাও ফেরাতে হয়নি।</p>
+<h2 id="3">ধাপ 3: লাইন ভরা</h2>
+<ul>
+<li>AI reviewer যোগ করুন, তারপর triage।</li>
+<li>Support আর error tracking থেকে report নিন।</li>
+<li>Reviewer রা যতটা সামলাতে পারে, কাজ ততটাই বাড়ান।</li>
+<li>অন্য টিম থেকে দ্বিতীয় একজন reviewer আনুন। এরপর তাদেরই এটা চালাতে হবে।</li>
+</ul>
+<p><strong>Gate:</strong> 10 বারের মধ্যে 9 বার triage আর মানুষের মত মেলে, আর এক দিনের মধ্যে review হয়।</p>
+<h2 id="4">ধাপ 4: সিদ্ধান্ত</h2>
+<ul>
+<li>আসল সংখ্যা দিয়ে <a href="https://github.com/arafatomer66/software-factory/blob/main/bn/templates/scorecard.md">scorecard</a> আর <a href="https://github.com/arafatomer66/software-factory/blob/main/bn/templates/business-case.md">business case</a> পূরণ করুন।</li>
+<li>টিমকে জিজ্ঞেস করুন তারা আগের মতো ফিরে যেতে চায় কিনা। টাকার হিসাব যতটা জরুরি, এই উত্তরও ততটাই।</li>
+<li>একটা বেছে নিন: দ্বিতীয় টিমে যান, এই সাইজেই থাকুন, বা থামুন।</li>
+</ul>
+<p>থামাটাও ভালো ফল। Test, নিয়ম আর protected branch তো থেকেই গেল।</p>
+<h2 id="_1">এরপর</h2>
+<ul>
+<li><strong>দ্বিতীয় টিম:</strong> workflow আর পলিসি copy করুন। <code>CLAUDE.md</code> আর রিস্ক ম্যাপ তারা নিজেরা লিখুক।</li>
+<li><strong>Auto merge:</strong> শুধু কম রিস্কের ফাইলে, আর তখনই যখন পরপর 100টা কম রিস্কের fix এর অন্তত 99টা আপনি হুবহু merge করতেন।</li>
+<li><strong>আরও টিম:</strong> একবারে দুইটা, যাতে factory owner তাল রাখতে পারে।</li>
+</ul>
+<p>Gate আর সময়গুলো আমার দেওয়া শুরুর হিসাব, ইন্ডাস্ট্রির সংখ্যা না। শুরু করার আগে নিজেরটা ঠিক করে <a href="https://github.com/arafatomer66/software-factory/blob/main/bn/templates/pilot-plan.md">pilot plan</a> এ লিখে রাখুন, যাতে পরে কেউ সীমা না সরায়।</p>
+<p>পরের পাতা: <a href="09-cost-and-budget.html">খরচ আর বাজেট</a></p></article></div></main>
+<footer><div class="wrap">ধারণাটা এসেছে theSeniorDev এর <a href="https://www.youtube.com/watch?v=WOhJflEz3mY">এই ভিডিও</a> থেকে। তাদের সাথে এই project এর কোনো সম্পর্ক নেই। <a href="https://github.com/arafatomer66/software-factory/blob/main/LICENSE">MIT license</a>.</div></footer>
+</body>
+</html>

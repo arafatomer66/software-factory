@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>লাইনটা | Software Factory</title>
+<meta name="description" content="প্রতিটা station, আর যে tool আপনার আছেই">
+<meta property="og:title" content="লাইনটা | Software Factory">
+<meta property="og:description" content="প্রতিটা station, আর যে tool আপনার আছেই">
+<meta property="og:image" content="https://arafatomer66.github.io/software-factory/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://arafatomer66.github.io/software-factory/guide/04-the-line.html">
+<link rel="alternate" hreflang="bn" href="https://arafatomer66.github.io/software-factory/bn/guide/04-the-line.html">
+<link rel="icon" href="../../assets/icon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><nav class="wrap" aria-label="Main"><a class="brand" href="../index.html">Software Factory</a><a href="../index.html#ready">তৈরি?</a><a href="../index.html#plan">90 দিন</a><a href="../index.html#cost">খরচ</a><a href="../index.html#templates">Template</a><a href="../guide/01-the-idea.html" aria-current="page">গাইড</a><a href="https://github.com/arafatomer66/software-factory">GitHub</a><a class="lang" lang="en" hreflang="en" href="../../guide/04-the-line.html">English</a></nav></header>
+<main><div class="wrap doc"><nav class="side" aria-label="Guide"><a href="01-the-idea.html">1. আইডিয়াটা কী</a><a href="02-are-you-ready.html">2. আপনার কোম্পানি কি তৈরি?</a><a href="03-people.html">3. মানুষ</a><a href="04-the-line.html" aria-current=page>4. লাইনটা</a><a href="05-the-checks.html">5. Check গুলো</a><a href="06-risk-and-safety.html">6. রিস্ক আর নিরাপত্তা</a><a href="07-set-it-up-on-github.html">7. GitHub এ বসানো</a><a href="08-rollout-90-days.html">8. 90 দিনের প্ল্যান</a><a href="09-cost-and-budget.html">9. খরচ আর বাজেট</a><a href="10-measure-it.html">10. মাপা</a><a href="11-when-agents-get-stuck.html">11. Agent আটকে গেলে</a><a href="12-the-working-model.html">12. চালানোর মতো model</a><a href="13-case-study.html">13. Case study: ShareDeal</a></nav><article><h1 id="4">4. লাইনটা</h1>
+<p>প্রতিটা station একটা কাজ করে, আর এমন কিছু হাতে তুলে দেয় যেটা পরের station যাচাই করতে পারে। বেশিরভাগ tool আপনার হয়তো আগে থেকেই আছে।</p>
+<p><img alt="Agentic software factory" src="../../assets/factory.svg" /></p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Station</th>
+<th>কাজ</th>
+<th>যা আছে তাই ব্যবহার করুন</th>
+<th>কে দেখে</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Report</strong></td>
+<td>সব এক জায়গায় আসে</td>
+<td>GitHub Issues, Jira, Linear, Sentry, Slack, help desk</td>
+<td>Support</td>
+</tr>
+<tr>
+<td><strong>1. Triage agent</strong></td>
+<td>আসল bug, আগেই আছে, নাকি bug ই না</td>
+<td>Coding agent, শুধু পড়ার অনুমতি সহ</td>
+<td>Factory owner</td>
+</tr>
+<tr>
+<td><strong>2. Refinement agent</strong></td>
+<td>ছোট একটা ticket, যার ফল test করে মেলানো যায়</td>
+<td>একই agent, সাথে bug ঘটিয়ে দেখার জন্য browser</td>
+<td>Product</td>
+</tr>
+<tr>
+<td><strong>3. Prioritizer</strong></td>
+<td>এরপর কোনটা, আর কোনটায় মানুষ লাগবে</td>
+<td>Label আর সহজ নিয়ম, AI লাগে না</td>
+<td>Product</td>
+</tr>
+<tr>
+<td><strong>4. Implementer agent</strong></td>
+<td>আলাদা branch এ fix আর test</td>
+<td>Claude Code বা অন্য coding agent</td>
+<td>Factory owner</td>
+</tr>
+<tr>
+<td><strong>5. Quality pipeline</strong></td>
+<td>পাস, নাহলে সমস্যার তালিকা</td>
+<td>আপনার CI: GitHub Actions, GitLab CI, Jenkins</td>
+<td>Factory owner</td>
+</tr>
+<tr>
+<td><strong>6. Pull request</strong></td>
+<td>প্রমাণ সহ ছোট একটা change</td>
+<td>GitHub, GitLab, Bitbucket</td>
+<td>Reviewer</td>
+</tr>
+<tr>
+<td><strong>7. AI reviewer</strong></td>
+<td>Test যা দেখতে পায় না সেটা খোঁজে</td>
+<td>দ্বিতীয় একটা agent, যে আগের কিছু জানে না</td>
+<td>Factory owner</td>
+</tr>
+<tr>
+<td><strong>রিস্ক check</strong></td>
+<td>কার অনুমতি লাগবে ঠিক করে</td>
+<td>Code owner আর branch protection</td>
+<td>Security contact</td>
+</tr>
+<tr>
+<td><strong>8. Staging</strong></td>
+<td>Merge হওয়া কোডে জরুরি test</td>
+<td>আপনার staging</td>
+<td>Platform</td>
+</tr>
+<tr>
+<td><strong>9. QA agent</strong></td>
+<td>কাস্টমারের মতো feature টা চালিয়ে দেখে</td>
+<td>Browser সহ agent, শুধু staging এ</td>
+<td>QA</td>
+</tr>
+<tr>
+<td><strong>10. Production</strong></td>
+<td>Release হয়, দরকারে ফেরানো যায়</td>
+<td>আপনার স্বাভাবিক release</td>
+<td>Platform</td>
+</tr>
+</tbody>
+</table></div>
+<p>মাঝখান থেকে বানানো শুরু করুন। শুধু 4 থেকে 6 বসালেই লাভ পাবেন। এরপর 7, তারপর 1 থেকে 3, আর সবার শেষে 9।</p>
+<h2 id="blast-radius">Blast radius</h2>
+<p>একটা change ভুল হলে কতটা ভাঙতে পারে, সেটাই blast radius। কার অনুমতি লাগবে তা এটা দিয়ে ঠিক হয়। এটা মাপবেন <strong>কোন ফাইল বদলেছে</strong> তা দেখে, agent কী বলছে তা শুনে না।</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>মাত্রা</th>
+<th>সাধারণত</th>
+<th>কে অনুমতি দেয়</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>কম</td>
+<td>লেখা, styling, একটা screen</td>
+<td>একজন reviewer। পরে হয়তো কেউ না</td>
+</tr>
+<tr>
+<td>মাঝারি</td>
+<td>ব্যবসার নিয়ম, অনেক জায়গায় লাগা component, API</td>
+<td>যে টিমের কোড</td>
+</tr>
+<tr>
+<td>বেশি</td>
+<td>Payment, login, database, permission, ব্যক্তিগত তথ্য</td>
+<td>দুইজন, তার মধ্যে একজন senior</td>
+</tr>
+</tbody>
+</table></div>
+<p>তালিকায় যেটা লিখতে ভুলে গেছেন, সেটা বেশি রিস্ক ধরা হবে। তালিকাটা রাখুন <a href="https://github.com/arafatomer66/software-factory/blob/main/bn/templates/risk-policy.md">রিস্ক পলিসিতে</a>।</p>
+<h2 id="_1">চারটা জিনিস নকল করার মতো</h2>
+<ul>
+<li><strong>Reviewer শূন্য থেকে শুরু করে।</strong> Fix টা কীভাবে হলো সে জানে না, তাই একই ভুল যুক্তিতে সে আটকায় না।</li>
+<li><strong>প্রতি ticket এ আলাদা branch।</strong> আধা করা কাজ অন্য ticket কে ছোঁয় না।</li>
+<li><strong>Check পাস করলেই main বদলায়।</strong> Change ব্যর্থ হলে main আগের মতোই থাকে।</li>
+<li><strong>একটা kill switch আছে।</strong> একটা setting পুরো লাইন থামায়, আর on call এ থাকা সবাই জানে সেটা কোথায়।</li>
+</ul>
+<p>পরের পাতা: <a href="05-the-checks.html">Check গুলো</a></p></article></div></main>
+<footer><div class="wrap">ধারণাটা এসেছে theSeniorDev এর <a href="https://www.youtube.com/watch?v=WOhJflEz3mY">এই ভিডিও</a> থেকে। তাদের সাথে এই project এর কোনো সম্পর্ক নেই। <a href="https://github.com/arafatomer66/software-factory/blob/main/LICENSE">MIT license</a>.</div></footer>
+</body>
+</html>

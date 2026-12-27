@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent আটকে গেলে | Software Factory</title>
+<meta name="description" content="সীমা, আর সপ্তাহের একটা অভ্যাস">
+<meta property="og:title" content="Agent আটকে গেলে | Software Factory">
+<meta property="og:description" content="সীমা, আর সপ্তাহের একটা অভ্যাস">
+<meta property="og:image" content="https://arafatomer66.github.io/software-factory/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://arafatomer66.github.io/software-factory/guide/11-when-agents-get-stuck.html">
+<link rel="alternate" hreflang="bn" href="https://arafatomer66.github.io/software-factory/bn/guide/11-when-agents-get-stuck.html">
+<link rel="icon" href="../../assets/icon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><nav class="wrap" aria-label="Main"><a class="brand" href="../index.html">Software Factory</a><a href="../index.html#ready">তৈরি?</a><a href="../index.html#plan">90 দিন</a><a href="../index.html#cost">খরচ</a><a href="../index.html#templates">Template</a><a href="../guide/01-the-idea.html" aria-current="page">গাইড</a><a href="https://github.com/arafatomer66/software-factory">GitHub</a><a class="lang" lang="en" hreflang="en" href="../../guide/11-when-agents-get-stuck.html">English</a></nav></header>
+<main><div class="wrap doc"><nav class="side" aria-label="Guide"><a href="01-the-idea.html">1. আইডিয়াটা কী</a><a href="02-are-you-ready.html">2. আপনার কোম্পানি কি তৈরি?</a><a href="03-people.html">3. মানুষ</a><a href="04-the-line.html">4. লাইনটা</a><a href="05-the-checks.html">5. Check গুলো</a><a href="06-risk-and-safety.html">6. রিস্ক আর নিরাপত্তা</a><a href="07-set-it-up-on-github.html">7. GitHub এ বসানো</a><a href="08-rollout-90-days.html">8. 90 দিনের প্ল্যান</a><a href="09-cost-and-budget.html">9. খরচ আর বাজেট</a><a href="10-measure-it.html">10. মাপা</a><a href="11-when-agents-get-stuck.html" aria-current=page>11. Agent আটকে গেলে</a><a href="12-the-working-model.html">12. চালানোর মতো model</a><a href="13-case-study.html">13. Case study: ShareDeal</a></nav><article><h1 id="11-agent">11. Agent আটকে গেলে</h1>
+<p>সব model এই হয়। Agent একটা ঠিক করে, আরেকটা ভাঙে, আবার ফিরে যায়, আর গোল গোল ঘুরে বাজেট শেষ করে। তাই শক্ত সীমা লাগবে।</p>
+<ul>
+<li><strong>চেষ্টা।</strong> তিনবার ব্যর্থ হলে মানুষের কাছে। ভিডিওর টিম 100 turn এও থামিয়ে দেয়।</li>
+<li><strong>টাকা।</strong> প্রতি run আর প্রতি মাসে খরচের সীমা।</li>
+<li><strong>সময়।</strong> প্রতি job এ timeout।</li>
+<li><strong>Kill switch।</strong> একটা setting যেটা নতুন কাজ বন্ধ করে।</li>
+</ul>
+<h2 id="_1">কীভাবে আটকায়</h2>
+<p>ঘুরেফিরে একই কয়েকটা ধরন দেখবেন:</p>
+<ol>
+<li>এমন test যেটা bug ঠিক হোক বা না হোক, পাস করে।</li>
+<li>নতুন একটা helper, যেটা আপনার আগের একটা জিনিসেরই নকল।</li>
+<li>সমস্যা লুকাতে পুরনো test বদলে ফেলা।</li>
+<li>দুটো fix, যারা একে অন্যকে বারবার উল্টে দেয়।</li>
+</ol>
+<p>প্রথম তিনটা <a href="12-the-working-model.html">চালানোর মতো model</a> এর check ই ধরে, demo তে নিজে দেখতে পারবেন। চার নম্বরটার জন্যই সীমা লাগে।</p>
+<h2 id="factory-owner">এরপর factory owner কী করে</h2>
+<p>শুধু bug টা ঠিক করবেন না। Agent কেন পারল না সেটা জিজ্ঞেস করুন:</p>
+<ul>
+<li><code>CLAUDE.md</code> তে কি কিছু বাদ ছিল?</li>
+<li>Ticket টা কি ঝাপসা ছিল, নাকি আসলে দুইটা ticket?</li>
+<li>ওই জায়গার কোড কি যে কারও জন্যই বেশি প্যাঁচানো?</li>
+<li>কোনো check কি আরও আগে বা আরও পরিষ্কার করে বলতে পারত?</li>
+</ul>
+<p>তারপর factory তে একটা জিনিস বদলান। <a href="https://github.com/arafatomer66/software-factory/blob/main/bn/templates/stuck-agent-review.md">আটকে যাওয়া agent এর review</a> করতে দশ মিনিট লাগে।</p>
+<h2 id="_2">সপ্তাহের অভ্যাস বানান</h2>
+<p>ত্রিশ মিনিট, প্রতি সপ্তাহে একই সময়ে, factory owner আর একজন reviewer:</p>
+<ol>
+<li>সব আটকে যাওয়া ticket আর ফেরাতে হওয়া fix দেখুন।</li>
+<li>যে কারণটা সবচেয়ে বেশি এসেছে, একটা বেছে নিন।</li>
+<li>একটা জিনিস বদলান: নিয়ম, check, বা কোডটা নিজেই।</li>
+<li>পরের সপ্তাহে দেখুন কাজ হলো কিনা।</li>
+</ol>
+<p>একই ফাইল বারবার এলে জোড়াতালি বন্ধ করুন। সাধারণত ওটা design এর সমস্যা, আর এই ধরনের কাজের সময়ই এখন আপনার engineer দের হাতে আছে।</p>
+<p>পরের পাতা: <a href="12-the-working-model.html">চালানোর মতো model</a></p></article></div></main>
+<footer><div class="wrap">ধারণাটা এসেছে theSeniorDev এর <a href="https://www.youtube.com/watch?v=WOhJflEz3mY">এই ভিডিও</a> থেকে। তাদের সাথে এই project এর কোনো সম্পর্ক নেই। <a href="https://github.com/arafatomer66/software-factory/blob/main/LICENSE">MIT license</a>.</div></footer>
+</body>
+</html>

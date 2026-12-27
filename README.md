@@ -2,7 +2,7 @@
 
 ![Software Factory. How to set one up in your company.](assets/banner.svg)
 
-**[Website](https://arafatomer66.github.io/software-factory/)** &nbsp;·&nbsp; **[Are you ready?](guide/02-are-you-ready.md)** &nbsp;·&nbsp; **[Set it up](guide/07-set-it-up-on-github.md)** &nbsp;·&nbsp; **[90 day plan](guide/08-rollout-90-days.md)** &nbsp;·&nbsp; **[Cost](guide/09-cost-and-budget.md)** &nbsp;·&nbsp; **[Templates](#templates)**
+**[বাংলা](bn/README.md)** &nbsp;·&nbsp; **[Website](https://arafatomer66.github.io/software-factory/)** &nbsp;·&nbsp; **[Are you ready?](guide/02-are-you-ready.md)** &nbsp;·&nbsp; **[Set it up](guide/07-set-it-up-on-github.md)** &nbsp;·&nbsp; **[90 day plan](guide/08-rollout-90-days.md)** &nbsp;·&nbsp; **[Cost](guide/09-cost-and-budget.md)** &nbsp;·&nbsp; **[Templates](#templates)**
 
 </div>
 
@@ -54,6 +54,18 @@ Ready to copy into your repo, in [`examples/github`](examples/github):
 
 They're written for GitHub, Node and Claude Code. [The setup page](guide/07-set-it-up-on-github.md) covers other stacks, and what has and hasn't been tested.
 
+## A real example
+
+ShareDeal, an online shop in Dhaka, started building its backend with coding agents in September 2026. From its git history:
+
+| | Before | After |
+|---|---:|---:|
+| Branches merged per 30 days | 9 | **254** |
+| Automated tests | 2 | **7,333** |
+| Pull requests that are fixes, by title | 15% | 16% |
+
+It isn't a full factory, more branches isn't the same as more value, and review didn't keep up. [Read the whole story](guide/13-case-study.md), including what we'd do differently. I work there, so it isn't an independent report.
+
 ## What it costs
 
 **People are the big cost, not tokens.** In the guide's example (made up numbers, 100 reports a month), the pilot only just pays for itself, and the owner's time costs 16 times more than the agents.
@@ -80,6 +92,7 @@ That was one run of each on a tiny app. [Work out your own numbers](guide/09-cos
 | | [10. Measure it](guide/10-measure-it.md) | Six numbers that matter |
 | | [11. When agents get stuck](guide/11-when-agents-get-stuck.md) | Limits, and a weekly habit |
 | | [12. The working model](guide/12-the-working-model.md) | A small one to run and show people |
+| **See** | [13. Case study: ShareDeal](guide/13-case-study.md) | Real before and after numbers, and what they don't prove |
 
 ## Templates
 
@@ -103,7 +116,7 @@ The agents' answers in the demo are written by hand, mistakes included. The chec
 
 ## How far to trust this
 
-The model comes from a team that runs one, and the setup steps come from the official docs. The time estimates and gates are my own starting points. Nobody has yet run this exact plan in a company and reported back. If you do, please open an issue and say what was wrong.
+The model comes from a team that runs one, and the setup steps come from the official docs. The time estimates and gates are my own starting points. ShareDeal uses parts of it, but nobody has yet run this exact plan in a company and reported back. If you do, please open an issue and say what was wrong.
 
 ## Credit
 

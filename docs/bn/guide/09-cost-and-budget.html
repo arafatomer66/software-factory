@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>খরচ আর বাজেট | Software Factory</title>
+<meta name="description" content="কত লাগবে, আর উঠবে কিনা">
+<meta property="og:title" content="খরচ আর বাজেট | Software Factory">
+<meta property="og:description" content="কত লাগবে, আর উঠবে কিনা">
+<meta property="og:image" content="https://arafatomer66.github.io/software-factory/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://arafatomer66.github.io/software-factory/guide/09-cost-and-budget.html">
+<link rel="alternate" hreflang="bn" href="https://arafatomer66.github.io/software-factory/bn/guide/09-cost-and-budget.html">
+<link rel="icon" href="../../assets/icon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><nav class="wrap" aria-label="Main"><a class="brand" href="../index.html">Software Factory</a><a href="../index.html#ready">তৈরি?</a><a href="../index.html#plan">90 দিন</a><a href="../index.html#cost">খরচ</a><a href="../index.html#templates">Template</a><a href="../guide/01-the-idea.html" aria-current="page">গাইড</a><a href="https://github.com/arafatomer66/software-factory">GitHub</a><a class="lang" lang="en" hreflang="en" href="../../guide/09-cost-and-budget.html">English</a></nav></header>
+<main><div class="wrap doc"><nav class="side" aria-label="Guide"><a href="01-the-idea.html">1. আইডিয়াটা কী</a><a href="02-are-you-ready.html">2. আপনার কোম্পানি কি তৈরি?</a><a href="03-people.html">3. মানুষ</a><a href="04-the-line.html">4. লাইনটা</a><a href="05-the-checks.html">5. Check গুলো</a><a href="06-risk-and-safety.html">6. রিস্ক আর নিরাপত্তা</a><a href="07-set-it-up-on-github.html">7. GitHub এ বসানো</a><a href="08-rollout-90-days.html">8. 90 দিনের প্ল্যান</a><a href="09-cost-and-budget.html" aria-current=page>9. খরচ আর বাজেট</a><a href="10-measure-it.html">10. মাপা</a><a href="11-when-agents-get-stuck.html">11. Agent আটকে গেলে</a><a href="12-the-working-model.html">12. চালানোর মতো model</a><a href="13-case-study.html">13. Case study: ShareDeal</a></nav><article><h1 id="9">9. খরচ আর বাজেট</h1>
+<p>Token এর খরচ সাধারণত ছোট অংশ। আসল খরচ মানুষ: owner এর সময়, আর review এর সময়।</p>
+<h2 id="_1">কিসে টাকা যায়</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>খরচ</th>
+<th>কীভাবে হিসাব করবেন</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Factory owner</strong></td>
+<td>Pilot এ একজন senior এর অর্ধেক বেতন, পরে কম</td>
+</tr>
+<tr>
+<td><strong>Review এর সময়</strong></td>
+<td>মাসে কয়টা pull request × একেকটায় কত মিনিট</td>
+</tr>
+<tr>
+<td><strong>Agent</strong></td>
+<td>কয়টা ticket × প্রতি ticket এর খরচ। আসল দশটা মেপে দেখুন</td>
+</tr>
+<tr>
+<td><strong>CI</strong></td>
+<td>এখনকার CI বিল, সাথে বাড়তি pull request</td>
+</tr>
+<tr>
+<td><strong>Setup</strong></td>
+<td>Owner এর কয়েক সপ্তাহ, একবারই</td>
+</tr>
+</tbody>
+</table></div>
+<p>Agent এর খরচ কেমন হয় বুঝতে দুটো আসল সংখ্যা:</p>
+<ul>
+<li>এই repo র ছোট্ট demo দোকানে ছয়টা bug এ মোট লেগেছে <strong>$0.68</strong>। এর চেয়ে কম হয় না ধরুন। আসল কোড অনেক বড়।</li>
+<li>যে developer রা সারাদিন Claude Code চালায়, Anthropic বলছে কোম্পানিগুলোর <a href="https://code.claude.com/docs/en/costs">গড়ে প্রতি developer এ দিনে প্রায় $13</a> লাগে, মানে মাসে $150 থেকে $250।</li>
+</ul>
+<h2 id="_2">খরচ উঠবে?</h2>
+<pre><code>Hours saved   = fixes merged × (hours by hand − hours to review)
+Money saved   = hours saved × hourly cost
+Monthly cost  = agents + CI + owner's hours × hourly cost
+Net           = money saved − monthly cost
+</code></pre>
+<p>একটা উদাহরণ, <strong>সংখ্যাগুলো বানানো</strong>: মাসে 100টা report, 50টার fix merge হয়, হাতে করলে একেকটায় 2.5 ঘণ্টা, review এ 30 মিনিট, ঘণ্টায় $40, আর প্রতি report এ agent আর CI মিলে $2।</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align: right;">Pilot (owner 80 ঘণ্টা)</th>
+<th style="text-align: right;">পরে (owner 30 ঘণ্টা)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ঘণ্টা বাঁচল</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr>
+<td>টাকার হিসাবে</td>
+<td style="text-align: right;">$4,000</td>
+<td style="text-align: right;">$4,000</td>
+</tr>
+<tr>
+<td>Agent আর CI</td>
+<td style="text-align: right;">$200</td>
+<td style="text-align: right;">$200</td>
+</tr>
+<tr>
+<td>Owner এর সময়</td>
+<td style="text-align: right;">$3,200</td>
+<td style="text-align: right;">$1,200</td>
+</tr>
+<tr>
+<td><strong>মাসে হাতে থাকে</strong></td>
+<td style="text-align: right;"><strong>$600</strong></td>
+<td style="text-align: right;"><strong>$2,600</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>বাংলাদেশে বেতন কম, তাই নিজের সংখ্যা বসানো আরও জরুরি। ঘণ্টায় $8 ধরলে একই হিসাবে pilot এ মাসে $40 লোকসান, আর পরে $360 লাভ। Agent এর দাম কিন্তু সবার জন্য একই।</p>
+<p>দুটো জিনিস খেয়াল করুন। Pilot এ খরচ উঠবে কি উঠবে না, এমন অবস্থা থাকে, তাই প্রথম 90 দিনে টাকা বাঁচানোর কথা দেবেন না। আর owner এর সময়ের দাম agent এর চেয়ে বেশি, তাই সস্তা model এর চেয়ে ভালো owner এ লাভ বেশি।</p>
+<p>বেঁচে যাওয়া সময় তখনই টাকা, যখন সেটা কাজে লাগান। টিম ওই সময়ে কী করবে, আগেই বলে দিন।</p>
+<h2 id="agent">Agent এর বিল কমান</h2>
+<p>একই ছয়টা demo bug দুই রকম model দিয়ে চালিয়েছি। ফল একই, মেশানো model এ খরচ 36% কম।</p>
+<p><img alt="মেশানো model এ $0.68, সবকিছুতে Opus দিলে $1.06" src="../../assets/cost.svg" /></p>
+<p>ছোট একটা app এ একবার করে চালানো। তাই কোনটা সস্তা সেটা বিশ্বাস করুন, ঠিক কত সেটা না।</p>
+<ol>
+<li><strong>বাছাইয়ে সস্তা model, কোডে শক্তিশালী model।</strong> 27 ডিসেম্বর 2026 এ Haiku 5.5 প্রতি token এ Opus 5.6 এর চেয়ে 40 গুণ সস্তা। <a href="https://platform.claude.com/docs/en/about-claude/pricing">এখনকার দাম</a>।</li>
+<li><strong>একই report আর যা bug না, আগে বাদ দিন।</strong> দামি ধাপ পর্যন্ত যাবেই না।</li>
+<li><strong>যেখানে পারেন সাধারণ কোড ব্যবহার করুন।</strong> Priority, রিস্ক আর check এ AI লাগে না।</li>
+<li><strong>Ticket পরিষ্কার লিখুন।</strong> ঝাপসা ticket মানে তিনবার চেষ্টা।</li>
+<li><strong><code>CLAUDE.md</code> ছোট রাখুন।</strong> প্রতিবার পড়া হয়।</li>
+<li><strong>সীমা দিন।</strong> প্রতি run এ turn, প্রতি job এ মিনিট, মাসে ডলার।</li>
+<li><strong>জরুরি test প্রতি change এ, পুরোটা রাতে।</strong> ভিডিওর টিমের 950টা test একবার চালাতে প্রায় $1.50 লাগে।</li>
+</ol>
+<p>যে model কোড লেখে বা review করে, টাকা বাঁচানো সেখান থেকে শুরু করবেন না। খারাপ fix review এর সময় খায়, আর ওটাই সবচেয়ে দামি।</p>
+<h2 id="subscription-api-key">Subscription নাকি API key?</h2>
+<ul>
+<li><strong>লাইনটার জন্য API key নিন,</strong> কোম্পানির নামে, আলাদা workspace এ, খরচের সীমা সহ। কেউ চাকরি ছাড়লেও চলবে।</li>
+<li><strong>Developer দের নিজেদের কাজের জন্য</strong> <a href="https://claude.com/pricing">দামের পাতায়</a> seat আর API র খরচ মিলিয়ে দেখুন।</li>
+</ul>
+<p>পরের পাতা: <a href="10-measure-it.html">মাপা</a></p></article></div></main>
+<footer><div class="wrap">ধারণাটা এসেছে theSeniorDev এর <a href="https://www.youtube.com/watch?v=WOhJflEz3mY">এই ভিডিও</a> থেকে। তাদের সাথে এই project এর কোনো সম্পর্ক নেই। <a href="https://github.com/arafatomer66/software-factory/blob/main/LICENSE">MIT license</a>.</div></footer>
+</body>
+</html>

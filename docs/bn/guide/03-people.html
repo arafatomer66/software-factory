@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>মানুষ | Software Factory</title>
+<meta name="description" content="চারটা দায়িত্ব, আর টিমকে কী বলবেন">
+<meta property="og:title" content="মানুষ | Software Factory">
+<meta property="og:description" content="চারটা দায়িত্ব, আর টিমকে কী বলবেন">
+<meta property="og:image" content="https://arafatomer66.github.io/software-factory/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://arafatomer66.github.io/software-factory/guide/03-people.html">
+<link rel="alternate" hreflang="bn" href="https://arafatomer66.github.io/software-factory/bn/guide/03-people.html">
+<link rel="icon" href="../../assets/icon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><nav class="wrap" aria-label="Main"><a class="brand" href="../index.html">Software Factory</a><a href="../index.html#ready">তৈরি?</a><a href="../index.html#plan">90 দিন</a><a href="../index.html#cost">খরচ</a><a href="../index.html#templates">Template</a><a href="../guide/01-the-idea.html" aria-current="page">গাইড</a><a href="https://github.com/arafatomer66/software-factory">GitHub</a><a class="lang" lang="en" hreflang="en" href="../../guide/03-people.html">English</a></nav></header>
+<main><div class="wrap doc"><nav class="side" aria-label="Guide"><a href="01-the-idea.html">1. আইডিয়াটা কী</a><a href="02-are-you-ready.html">2. আপনার কোম্পানি কি তৈরি?</a><a href="03-people.html" aria-current=page>3. মানুষ</a><a href="04-the-line.html">4. লাইনটা</a><a href="05-the-checks.html">5. Check গুলো</a><a href="06-risk-and-safety.html">6. রিস্ক আর নিরাপত্তা</a><a href="07-set-it-up-on-github.html">7. GitHub এ বসানো</a><a href="08-rollout-90-days.html">8. 90 দিনের প্ল্যান</a><a href="09-cost-and-budget.html">9. খরচ আর বাজেট</a><a href="10-measure-it.html">10. মাপা</a><a href="11-when-agents-get-stuck.html">11. Agent আটকে গেলে</a><a href="12-the-working-model.html">12. চালানোর মতো model</a><a href="13-case-study.html">13. Case study: ShareDeal</a></nav><article><h1 id="3">3. মানুষ</h1>
+<p>Tool বসাতে কয়েক দিন লাগে। মানুষ যেন লাইনটাকে বিশ্বাস করে, 90 দিনের বাকিটা যায় সেখানে।</p>
+<h2 id="_1">চারটা দায়িত্ব</h2>
+<p>ছোট কোম্পানিতে একজন মানুষই দুই তিনটা সামলাতে পারে।</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>দায়িত্ব</th>
+<th>কে</th>
+<th>কী করে</th>
+<th>Pilot এ সময়</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sponsor</strong></td>
+<td>CTO বা head of engineering</td>
+<td>লক্ষ্য ঠিক করে, সময় বাঁচিয়ে দেয়, চলবে না থামবে সেই সিদ্ধান্ত নেয়</td>
+<td>সপ্তাহে 1 ঘণ্টা</td>
+</tr>
+<tr>
+<td><strong>Factory owner</strong></td>
+<td>এমন senior engineer যার tooling ভালো লাগে</td>
+<td>নিয়ম, check আর প্রতিটা আটকে যাওয়া ticket দেখে</td>
+<td>সপ্তাহের অর্ধেক</td>
+</tr>
+<tr>
+<td><strong>Reviewer</strong></td>
+<td>Pilot টিমের engineer রা</td>
+<td>Agent এর কাজ পড়ে merge করে, বারবার হওয়া ভুল ধরিয়ে দেয়</td>
+<td>সপ্তাহে কয়েক ঘণ্টা</td>
+</tr>
+<tr>
+<td><strong>Security contact</strong></td>
+<td>নতুন tool এ যার অনুমতি লাগে</td>
+<td>Agent কী দেখবে আর ছোঁবে সেটা ঠিক করে</td>
+<td>শুরুতে কয়েক ঘণ্টা</td>
+</tr>
+</tbody>
+</table></div>
+<p>সময়গুলো আমার আন্দাজ। দ্বিতীয় সপ্তাহে নিজেদের আসল হিসাবটা লিখে নিন।</p>
+<p>এটা চলবে কিনা তা ঠিক করে factory owner। এমন কাউকে নিন যে ভালো test লেখে আর ভুল হলে জিজ্ঞেস করে কেন হলো। তার হাত থেকে অন্য কাজ সরিয়ে দিন।</p>
+<h2 id="_2">কোম্পানির সাইজ অনুযায়ী</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>সাইজ</th>
+<th>যেভাবে করা যায়</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10 জন engineer পর্যন্ত</td>
+<td>একজন owner, একটা repo, board হিসেবে GitHub label। আলাদা tool বানাবেন না</td>
+</tr>
+<tr>
+<td>10 থেকে 50</td>
+<td>একজন owner, প্রতি টিমে একজন reviewer। <code>CLAUDE.md</code> আর workflow সব repo তে ভাগ করে নিন</td>
+</tr>
+<tr>
+<td>50 এর বেশি</td>
+<td>ছোট একটা platform টিম লাইনটা চালায়। Product টিমগুলো নিজেদের নিয়ম আর রিস্ক ম্যাপ দেখে</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="_3">টিমকে কী বলবেন</h2>
+<p>আগেভাগে বলুন, সোজা ভাষায় বলুন:</p>
+<ul>
+<li>Agent কী করবে, আর কী কখনো করবে না।</li>
+<li>যা release হয়, তার দায় এখনো একজন মানুষের।</li>
+<li>চাকরির উপর এর প্রভাব কী। এখনো না জানলে সেটাই বলুন। না বললে মানুষ আন্দাজ করবে, আর সেই আন্দাজ আরও খারাপ হবে।</li>
+<li>কে কয়টা agent এর pull request merge করল, তা দিয়ে কাউকে মাপা হবে না।</li>
+</ul>
+<h2 id="_4">যে সমস্যাগুলো আসতে পারে</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>শুনবেন</th>
+<th>কী করবেন</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"এটা আমি নিজেই আরও তাড়াতাড়ি করতাম"</td>
+<td>একটা bug এর জন্য কথাটা ঠিক। একটা ticket না, পুরো মাসের হিসাব দেখান</td>
+</tr>
+<tr>
+<td>"আমি তো এখন শুধু reviewer"</td>
+<td>Review এর সারি ছোট রাখুন। যে সময় বাঁচল, তা দিয়ে design এর কাজ দিন</td>
+</tr>
+<tr>
+<td>"সব বাজে জিনিস বানায়"</td>
+<td>সবচেয়ে খারাপ তিনটা উদাহরণ চান, ওই সপ্তাহেই কারণটা ঠিক করুন</td>
+</tr>
+<tr>
+<td>না পড়েই merge হচ্ছে</td>
+<td>কম পাঠান, ছোট করে পাঠান, আর প্রতিটায় একজন মানুষের নাম রাখুন</td>
+</tr>
+</tbody>
+</table></div>
+<p>Junior দের কথা আলাদা করে ভাবুন। ছোট bug ঠিক করতে করতেই মানুষ একটা codebase শেখে। তাই কিছু bug তাদের জন্য রেখে দিন, আর senior এর সাথে বসে agent এর কাজ review করতে দিন।</p>
+<p>পরের পাতা: <a href="04-the-line.html">লাইনটা</a></p></article></div></main>
+<footer><div class="wrap">ধারণাটা এসেছে theSeniorDev এর <a href="https://www.youtube.com/watch?v=WOhJflEz3mY">এই ভিডিও</a> থেকে। তাদের সাথে এই project এর কোনো সম্পর্ক নেই। <a href="https://github.com/arafatomer66/software-factory/blob/main/LICENSE">MIT license</a>.</div></footer>
+</body>
+</html>

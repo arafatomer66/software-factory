@@ -6,7 +6,8 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 84px; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.65 Inter, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.65 Inter, -apple-system, "Segoe UI", Helvetica, Arial, "Noto Sans Bengali", "Bangla Sangam MN", "Nirmala UI", sans-serif; }
+:lang(bn) h1, :lang(bn) h2, :lang(bn) h3, :lang(bn) b { letter-spacing: 0; line-height: 1.35; }
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--link); text-underline-offset: 3px; }
 :focus-visible { outline: 3px solid var(--agent); outline-offset: 3px; border-radius: 6px; }
@@ -23,6 +24,7 @@ pre code { background: none; padding: 0; font-size: 1em; }
 .top .wrap { display: flex; align-items: center; gap: 26px; min-height: 62px; }
 .top a { color: var(--mist); text-decoration: none; font-size: 15.5px; padding: 8px 0; }
 .top a:hover, .top a[aria-current] { color: #fff; }
+.top .lang { border: 1px solid var(--line); border-radius: 7px; padding: 3px 10px; }
 .top .brand { color: #fff; font-weight: 750; font-size: 17px; margin-right: auto; }
 
 /* hero */
@@ -110,7 +112,7 @@ th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--ru
 th { border-bottom: 2px solid #c4c8d8; }
 
 @media (max-width: 860px) {
-  .top .wrap { gap: 18px; overflow-x: auto; white-space: nowrap; }
+  .top .wrap { gap: 18px; overflow-x: auto; white-space: nowrap; } .top .brand { order: -2; } .top .lang { order: -1; }
   .hero { padding: 48px 0 56px; } .actions { margin-bottom: 38px; }
   .player { padding: 18px; } .player .log { padding: 14px; }
   .stations { grid-template-columns: repeat(4, 1fr); row-gap: 18px; }

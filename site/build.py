@@ -15,6 +15,8 @@ from pathlib import Path
 
 import markdown
 
+import bn
+
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from demo.replay import SCRIPT  # noqa: E402
@@ -40,12 +42,27 @@ ABOUT = ["What changes, and what it won't do", "Eight questions, and what to fix
          "Every station, and the tools you already have for it", "What lets you sleep without reading every line",
          "What agents may touch, and answers for your security team", "Eight steps, with files to copy",
          "Phases, gates, and when to stop", "What you'll pay, and if it pays back", "Six numbers that matter",
-         "Limits, and a weekly habit", "A small one to run and show people"]
+         "Limits, and a weekly habit", "A small one to run and show people", "Real numbers, and what they don't prove"]
 DOCUMENTS = [("readiness-check.md", "Readiness check"), ("pilot-plan.md", "Pilot plan"), ("risk-policy.md", "Risk policy"),
              ("business-case.md", "Business case"), ("scorecard.md", "Monthly scorecard"), ("stuck-agent-review.md", "Stuck agent review")]
 WORKFLOWS = [("examples/github/factory-checks.yml", "Checks, no AI"), ("examples/github/CODEOWNERS", "Who approves what"),
              ("examples/github/factory-fix.yml", "Fix from a label"), ("examples/github/factory-review.yml", "AI review"),
              ("examples/github/factory-triage.yml", "Triage, read only"), ("templates/CLAUDE.md", "Rules for agents")]
+
+
+EN = {
+    "lang": "en", "folder": "", "nav": ["Ready?", "90 days", "Cost", "Templates", "Guide"], "stations": [name for name, _ in STATIONS],
+    "reports": REPORTS, "about": ABOUT, "documents": [(f"templates/{f}", name) for f, name in DOCUMENTS], "workflows": WORKFLOWS,
+    "title": "How to set up a software factory in your company", "read": "Read", "home": "home.html",
+    "description": "Who you need, how to keep it safe, what it costs, and a 90 day plan with files to copy.",
+    "footer": 'The idea comes from <a href="https://www.youtube.com/watch?v=WOhJflEz3mY">software factory explained by a Senior Engineer</a> by theSeniorDev. This project isn\'t connected to them.',
+}
+BN = {
+    "lang": "bn", "folder": "bn/", "nav": bn.NAV, "stations": bn.STATIONS, "reports": bn.REPORTS, "about": bn.ABOUT,
+    "documents": [(f"bn/templates/{f}", name) for (f, _), name in zip(DOCUMENTS, bn.DOCUMENTS)],
+    "workflows": [(path, name) for (path, _), name in zip(WORKFLOWS, bn.WORKFLOWS)],
+    "title": bn.TITLE, "read": bn.READ, "home": "home.bn.html", "description": bn.DESCRIPTION, "footer": bn.FOOTER,
+}
 
 
 def demo_runs():
@@ -56,7 +73,7 @@ def demo_runs():
         factory.run(ROOT / "demo/issues")
         factory.approve("T-005")
     runs = []
-    for ticket_id, (_, outcome) in REPORTS.items():
+    for ticket_id in REPORTS:
         steps = []
         for entry in factory.tickets[ticket_id]["log"]:
             stage, text = entry.splitlines()[0].split(": ", 1)
@@ -64,18 +81,24 @@ def demo_runs():
             if stage == "quality" and "attempt 1 " in text:
                 steps.append({"stage": "implement", "at": "Code", "text": "writes a fix and a test", "bad": False})
             steps.append({"stage": stage, "at": at, "text": text, "bad": "failed" in text or stage == "escalate"})
-        runs.append({"outcome": outcome, "log": steps})
+        runs.append(steps)
     return runs
 
 
-def page(title, about, body, up="", current="", script=""):
+def page(t, title, about, body, path, script=""):
+    """path is the page inside its language folder, so the same path is the other language's page."""
+    up = "../" * path.count("/")
+    root = up + ("../" if t["folder"] else "")
+    other = BN if t is EN else EN
+
     def link(target, name):
-        mark = ' aria-current="page"' if name == current else ""
+        mark = ' aria-current="page"' if target.startswith("guide/") and path.startswith("guide/") else ""
         return f'<a href="{up}{target}"{mark}>{name}</a>'
-    nav = "".join((link("index.html#ready", "Ready?"), link("index.html#plan", "90 days"),
-                   link("index.html#cost", "Cost"), link("index.html#templates", "Templates"), link("guide/01-the-idea.html", "Guide")))
+    nav = "".join(map(link, ("index.html#ready", "index.html#plan", "index.html#cost", "index.html#templates", "guide/01-the-idea.html"), t["nav"]))
+    switch = f'<a class="lang" lang="{other["lang"]}" hreflang="{other["lang"]}" href="{root}{other["folder"]}{path}">{"বাংলা" if t is EN else "English"}</a>'
+    alternates = "".join(f'<link rel="alternate" hreflang="{x["lang"]}" href="{URL}{x["folder"]}{path}">\n' for x in (EN, BN))
     return f"""<!doctype html>
-<html lang="en">
+<html lang="{t["lang"]}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -85,13 +108,13 @@ def page(title, about, body, up="", current="", script=""):
 <meta property="og:description" content="{html.escape(about)}">
 <meta property="og:image" content="{URL}assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="{up}assets/icon.svg">
-<link rel="stylesheet" href="{up}style.css">
+{alternates}<link rel="icon" href="{root}assets/icon.svg">
+<link rel="stylesheet" href="{root}style.css">
 </head>
 <body>
-<header class="top"><nav class="wrap" aria-label="Main"><a class="brand" href="{up}index.html">Software Factory</a>{nav}<a href="{REPO}">GitHub</a></nav></header>
+<header class="top"><nav class="wrap" aria-label="Main"><a class="brand" href="{up}index.html">Software Factory</a>{nav}<a href="{REPO}">GitHub</a>{switch}</nav></header>
 <main>{body}</main>
-<footer><div class="wrap">The idea comes from <a href="https://www.youtube.com/watch?v=WOhJflEz3mY">software factory explained by a Senior Engineer</a> by theSeniorDev. This project isn't connected to them. <a href="{REPO}/blob/main/LICENSE">MIT license</a>.</div></footer>
+<footer><div class="wrap">{t["footer"]} <a href="{REPO}/blob/main/LICENSE">MIT license</a>.</div></footer>
 {script}</body>
 </html>
 """
@@ -101,20 +124,19 @@ def files(items):
     return "".join(f'<li><a href="{REPO}/blob/main/{path}">{name}</a> <code>{Path(path).name}</code></li>' for path, name in items)
 
 
-def home(guides):
+def home(t, guides, runs):
     run = json.loads((ROOT / "assets/cost-run.json").read_text())
     mixed, opus = (sum(run["cost_usd"][k].values()) for k in ("mixed", "opus"))
-    body = (SITE / "home.html").read_text().format(
+    body = (SITE / t["home"]).read_text().format(
         mixed=f"{mixed:.2f}", opus=f"{opus:.2f}", saving=f"{1 - mixed / opus:.0%}",
-        documents=files([(f"templates/{f}", name) for f, name in DOCUMENTS]), workflows=files(WORKFLOWS),
-        buttons="".join(f'<button type="button" aria-pressed="false">{html.escape(name)}</button>' for name, _ in REPORTS.values()),
-        stations="".join(f'<li class="{kind}" data-at="{name}">{name}</li>' for name, kind in STATIONS),
-        pages="".join(f'<li><a href="guide/{f.stem}.html"><b>{html.escape(t)}</b><span>{about}</span><span>Read</span></a></li>'
-                      for (f, t), about in zip(guides, ABOUT)))
-    data = json.dumps(demo_runs()).replace("<", "\\u003c")
-    script = f'<script id="runs" type="application/json">{data}</script>\n<script src="app.js"></script>\n'
-    return page("How to set up a software factory in your company",
-                "Who you need, how to keep it safe, what it costs, and a 90 day plan with files to copy.", body, script=script)
+        documents=files(t["documents"]), workflows=files(t["workflows"]),
+        buttons="".join(f'<button type="button" aria-pressed="false">{html.escape(name)}</button>' for name, _ in t["reports"].values()),
+        stations="".join(f'<li class="{kind}" data-at="{at}">{name}</li>' for (at, kind), name in zip(STATIONS, t["stations"])),
+        pages="".join(f'<li><a href="guide/{f.stem}.html"><b>{html.escape(title)}</b><span>{about}</span><span>{t["read"]}</span></a></li>'
+                      for (f, title), about in zip(guides, t["about"])))
+    data = json.dumps([{"outcome": outcome, "log": log} for (_, outcome), log in zip(t["reports"].values(), runs)]).replace("<", "\\u003c")
+    script = f'<script id="runs" type="application/json">{data}</script>\n<script src="{"../" if t["folder"] else ""}app.js"></script>\n'
+    return page(t, t["title"], t["description"], body, "index.html", script)
 
 
 def fix_link(match, source):
@@ -132,27 +154,34 @@ def fix_link(match, source):
     return f'href="{REPO}/blob/main/{target.relative_to(ROOT).as_posix()}"'
 
 
+def build(t, runs):
+    folder = OUT / t["folder"]
+    (folder / "guide").mkdir(parents=True, exist_ok=True)
+    guides = [(f, f.read_text().split("\n", 1)[0].lstrip("# ")) for f in sorted((ROOT / t["folder"] / "guide").glob("*.md"))]
+    assert len(guides) == len(t["about"]), "every guide page needs a line in ABOUT"
+    (folder / "index.html").write_text(home(t, guides, runs))
+    for (file, title), about in zip(guides, t["about"]):
+        body = markdown.markdown(file.read_text(), extensions=["tables", "fenced_code", "toc", "sane_lists"])
+        body = re.sub(r'href="([^"]*)"', lambda m: fix_link(m, file), body)
+        body = body.replace("[ ] ", "")
+        body = body.replace("<table>", '<div class="table"><table>').replace("</table>", "</table></div>")
+        side = "".join(f'<a href="{f.stem}.html"{" aria-current=page" if f == file else ""}>{html.escape(name)}</a>' for f, name in guides)
+        (folder / "guide" / f"{file.stem}.html").write_text(page(
+            t, f"{title.split('. ', 1)[1]} | Software Factory", about,
+            f'<div class="wrap doc"><nav class="side" aria-label="Guide">{side}</nav><article>{body}</article></div>', f"guide/{file.stem}.html"))
+    return len(guides) + 1
+
+
 def main():
-    guides = [(f, f.read_text().split("\n", 1)[0].lstrip("# ")) for f in sorted((ROOT / "guide").glob("*.md"))]
     shutil.rmtree(OUT, ignore_errors=True)
-    (OUT / "guide").mkdir(parents=True)
-    (OUT / "assets").mkdir()
+    (OUT / "assets").mkdir(parents=True)
     for name in ("factory.svg", "cost.svg", "og.png", "icon.svg"):
         shutil.copy(ROOT / "assets" / name, OUT / "assets")
     for name in ("style.css", "app.js"):
         shutil.copy(SITE / name, OUT)
     (OUT / ".nojekyll").touch()
-    (OUT / "index.html").write_text(home(guides))
-    for (file, title), about in zip(guides, ABOUT):
-        body = markdown.markdown(file.read_text(), extensions=["tables", "fenced_code", "toc", "sane_lists"])
-        body = re.sub(r'href="([^"]*)"', lambda m: fix_link(m, file), body)
-        body = body.replace("[ ] ", "")
-        body = body.replace("<table>", '<div class="table"><table>').replace("</table>", "</table></div>")
-        side = "".join(f'<a href="{f.stem}.html"{" aria-current=page" if f == file else ""}>{html.escape(t)}</a>' for f, t in guides)
-        (OUT / "guide" / f"{file.stem}.html").write_text(page(
-            f"{title.split('. ', 1)[1]} | Software Factory", about,
-            f'<div class="wrap doc"><nav class="side" aria-label="Guide">{side}</nav><article>{body}</article></div>', "../", "Guide"))
-    print(f"Built {len(guides) + 1} pages into docs/")
+    runs = demo_runs()
+    print(f"Built {build(EN, runs) + build(BN, runs)} pages into docs/")
 
 
 if __name__ == "__main__":

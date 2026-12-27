@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>চালানোর মতো model | Software Factory</title>
+<meta name="description" content="টিমকে চালিয়ে দেখানোর জন্য">
+<meta property="og:title" content="চালানোর মতো model | Software Factory">
+<meta property="og:description" content="টিমকে চালিয়ে দেখানোর জন্য">
+<meta property="og:image" content="https://arafatomer66.github.io/software-factory/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://arafatomer66.github.io/software-factory/guide/12-the-working-model.html">
+<link rel="alternate" hreflang="bn" href="https://arafatomer66.github.io/software-factory/bn/guide/12-the-working-model.html">
+<link rel="icon" href="../../assets/icon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><nav class="wrap" aria-label="Main"><a class="brand" href="../index.html">Software Factory</a><a href="../index.html#ready">তৈরি?</a><a href="../index.html#plan">90 দিন</a><a href="../index.html#cost">খরচ</a><a href="../index.html#templates">Template</a><a href="../guide/01-the-idea.html" aria-current="page">গাইড</a><a href="https://github.com/arafatomer66/software-factory">GitHub</a><a class="lang" lang="en" hreflang="en" href="../../guide/12-the-working-model.html">English</a></nav></header>
+<main><div class="wrap doc"><nav class="side" aria-label="Guide"><a href="01-the-idea.html">1. আইডিয়াটা কী</a><a href="02-are-you-ready.html">2. আপনার কোম্পানি কি তৈরি?</a><a href="03-people.html">3. মানুষ</a><a href="04-the-line.html">4. লাইনটা</a><a href="05-the-checks.html">5. Check গুলো</a><a href="06-risk-and-safety.html">6. রিস্ক আর নিরাপত্তা</a><a href="07-set-it-up-on-github.html">7. GitHub এ বসানো</a><a href="08-rollout-90-days.html">8. 90 দিনের প্ল্যান</a><a href="09-cost-and-budget.html">9. খরচ আর বাজেট</a><a href="10-measure-it.html">10. মাপা</a><a href="11-when-agents-get-stuck.html">11. Agent আটকে গেলে</a><a href="12-the-working-model.html" aria-current=page>12. চালানোর মতো model</a><a href="13-case-study.html">13. Case study: ShareDeal</a></nav><article><h1 id="12-model">12. চালানোর মতো model</h1>
+<p>এই repo তে ছোট একটা factory আছে যেটা laptop এ চলে। এর কাজ <strong>আপনার টিমকে দেখানো অংশগুলো কীভাবে জোড়া লাগে</strong>। এটাকে কোম্পানির আসল factory হিসেবে বসাবেন না। তার জন্য <a href="07-set-it-up-on-github.html">GitHub এ বসানো</a> দেখুন।</p>
+<p>যে কাজে লাগবে:</p>
+<ul>
+<li>টিম বা বসকে দশ মিনিটের demo। <code>python3 -m factory demo</code> ফ্রি আর offline।</li>
+<li>নিজের check লেখার আগে একটা check কীভাবে কাজ করে পড়ে নেওয়া। <a href="https://github.com/arafatomer66/software-factory/blob/main/factory/gates.py"><code>gates.py</code></a> ছোট।</li>
+<li>কিছু জোড়া লাগানোর আগে আসল একটা repo র copy তে পরীক্ষা।</li>
+</ul>
+<h2 id="repo">আসল repo তে চালিয়ে দেখুন</h2>
+<pre><code class="language-bash">python3 -m factory init ~/code/myapp        # factory.json আর CLAUDE.md যোগ করে
+# দুটো পূরণ করে commit করুন, আর report গুলো রাখুন 001.json, 002.json নামে
+python3 -m factory run --app ~/code/myapp --issues ~/code/reports
+python3 -m factory status
+python3 -m factory approve T-001
+</code></pre>
+<p><a href="https://code.claude.com/docs">Claude Code</a> এ login করা থাকতে হবে, আর আপনার plan বা API credit খরচ হবে। একটা report দেখতে এমন:</p>
+<pre><code class="language-json">{ &quot;source&quot;: &quot;user&quot;, &quot;text&quot;: &quot;The coffee price says $5.5, it should say $5.50&quot; }
+</code></pre>
+<h2 id="setting">Setting</h2>
+<p><code>factory.json</code> এর সব setting এর তালিকা <a href="https://github.com/arafatomer66/software-factory/blob/main/guide/12-the-working-model.md">ইংরেজি পাতায়</a> আছে।</p>
+<h2 id="_1">নিরাপদ থাকুন</h2>
+<ul>
+<li>এটা copy তে কাজ করে, git remote মুছে দেয়, আর কখনো push করে না। কোনটা নিজের repo তে আনবেন আপনি ঠিক করেন।</li>
+<li>Agent শুধু ফাইল পড়তে আর বদলাতে পারে। Shell, web বা MCP server পায় না।</li>
+<li><strong>কিন্তু আপনার test চালানোর সময় agent এর লেখা কোড আপনার মেশিনেই চলে।</strong> Demo র বাইরে কিছু করলে পুরো factory container এ চালান, যেখানে production এর কোনো key নেই।</li>
+<li>Agent কে কখনো আসল কাস্টমারের তথ্য দেবেন না।</li>
+</ul>
+<h2 id="_2">যা এতে নেই</h2>
+<p>একবারে একটা ticket বানায়, report পড়ে ফাইল থেকে, আগে আর পরে দেখায় লেখায়, আর "production" মানে আপনার মেশিনের একটা branch। আসল agent দিয়ে demo দোকানে চালানো হয়েছে, বড় কোনো codebase এ এখনো না।</p>
+<p>পরের পাতা: <a href="13-case-study.html">Case study</a></p></article></div></main>
+<footer><div class="wrap">ধারণাটা এসেছে theSeniorDev এর <a href="https://www.youtube.com/watch?v=WOhJflEz3mY">এই ভিডিও</a> থেকে। তাদের সাথে এই project এর কোনো সম্পর্ক নেই। <a href="https://github.com/arafatomer66/software-factory/blob/main/LICENSE">MIT license</a>.</div></footer>
+</body>
+</html>

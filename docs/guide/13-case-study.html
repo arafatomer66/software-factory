@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case study: ShareDeal | Software Factory</title>
+<meta name="description" content="Real numbers, and what they don&#x27;t prove">
+<meta property="og:title" content="Case study: ShareDeal | Software Factory">
+<meta property="og:description" content="Real numbers, and what they don&#x27;t prove">
+<meta property="og:image" content="https://arafatomer66.github.io/software-factory/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://arafatomer66.github.io/software-factory/guide/13-case-study.html">
+<link rel="alternate" hreflang="bn" href="https://arafatomer66.github.io/software-factory/bn/guide/13-case-study.html">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top"><nav class="wrap" aria-label="Main"><a class="brand" href="../index.html">Software Factory</a><a href="../index.html#ready">Ready?</a><a href="../index.html#plan">90 days</a><a href="../index.html#cost">Cost</a><a href="../index.html#templates">Templates</a><a href="../guide/01-the-idea.html" aria-current="page">Guide</a><a href="https://github.com/arafatomer66/software-factory">GitHub</a><a class="lang" lang="bn" hreflang="bn" href="../bn/guide/13-case-study.html">বাংলা</a></nav></header>
+<main><div class="wrap doc"><nav class="side" aria-label="Guide"><a href="01-the-idea.html">1. The idea</a><a href="02-are-you-ready.html">2. Is your company ready?</a><a href="03-people.html">3. People</a><a href="04-the-line.html">4. The line</a><a href="05-the-checks.html">5. The checks</a><a href="06-risk-and-safety.html">6. Risk and safety</a><a href="07-set-it-up-on-github.html">7. Set it up on GitHub</a><a href="08-rollout-90-days.html">8. The 90 day plan</a><a href="09-cost-and-budget.html">9. Cost and budget</a><a href="10-measure-it.html">10. Measure it</a><a href="11-when-agents-get-stuck.html">11. When agents get stuck</a><a href="12-the-working-model.html">12. The working model</a><a href="13-case-study.html" aria-current=page>13. Case study: ShareDeal</a></nav><article><h1 id="13-case-study-sharedeal">13. Case study: ShareDeal</h1>
+<p>ShareDeal is an online shop in Dhaka where people buy in groups. In mid September 2026 its team started building the backend with coding agents. I work on it, so this is a report from the inside, not an independent one.</p>
+<p><strong>It isn't a full factory.</strong> People still pick the work and start each agent by hand. It shows what the middle of the line can do, and what goes missing without the rest.</p>
+<h2 id="before-and-after">Before and after</h2>
+<p>One repo, counted from its git and pull request history on 27 December 2026.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align: right;">Before</th>
+<th style="text-align: right;">After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Period</td>
+<td style="text-align: right;">5 Apr to 31 Aug</td>
+<td style="text-align: right;">15 Sep to 27 Dec</td>
+</tr>
+<tr>
+<td>Days</td>
+<td style="text-align: right;">148</td>
+<td style="text-align: right;">103</td>
+</tr>
+<tr>
+<td>Pull requests merged</td>
+<td style="text-align: right;">66</td>
+<td style="text-align: right;">980</td>
+</tr>
+<tr>
+<td>Of those, marked as made with an agent</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">969</td>
+</tr>
+<tr>
+<td>Separate branches merged</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">872</td>
+</tr>
+<tr>
+<td><strong>Branches merged per 30 days</strong></td>
+<td style="text-align: right;"><strong>9</strong></td>
+<td style="text-align: right;"><strong>254</strong></td>
+</tr>
+<tr>
+<td>Files changed in a typical pull request</td>
+<td style="text-align: right;">10.5</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td><strong>Automated tests at the end</strong></td>
+<td style="text-align: right;"><strong>2</strong></td>
+<td style="text-align: right;"><strong>7,333</strong></td>
+</tr>
+<tr>
+<td>Pull requests with "fix" or "bug" in the title</td>
+<td style="text-align: right;">15%</td>
+<td style="text-align: right;">16%</td>
+</tr>
+<tr>
+<td>Pull requests that undo another</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table></div>
+<p>The branch count is the fairest one. The 980 includes 89 pull requests that only moved finished work from staging to production, and the branch count leaves those out. A dozen or so commits went straight to the main branch and aren't counted. Neither are dependency bot updates.</p>
+<h2 id="what-this-doesnt-prove">What this doesn't prove</h2>
+<ul>
+<li><strong>It isn't 27 times more value.</strong> A branch can be one line or a whole feature. Sales, customers and quality aren't measured here.</li>
+<li><strong>It isn't agents alone.</strong> Different people worked on it in the two periods, and the company was pushing hard to launch new features.</li>
+<li><strong>The fix rate is only a hint.</strong> It counts words in titles. It doesn't say how bad a bug was, or how many are still hidden.</li>
+<li><strong>We don't know the cost.</strong> Nobody recorded the agent bill or the hours per fix from day one, so there's no payback number.</li>
+</ul>
+<h2 id="what-was-in-place">What was in place</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Part of the line</th>
+<th>At ShareDeal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rules for agents</td>
+<td>A <code>CLAUDE.md</code> from the first days, with the stack and what never to do</td>
+</tr>
+<tr>
+<td>Implementer</td>
+<td>Coding agents, each on its own branch</td>
+</tr>
+<tr>
+<td>Checks</td>
+<td>A test suite that grew with the features</td>
+</tr>
+<tr>
+<td>Staging</td>
+<td>Most changes go there first, not all</td>
+</tr>
+<tr>
+<td>Production</td>
+<td>A person says yes to each release</td>
+</tr>
+<tr>
+<td>Triage, tickets, prioritizer</td>
+<td>Done by people</td>
+</tr>
+<tr>
+<td>Second person's review</td>
+<td><strong>The weak spot.</strong> Building got faster, reviewing didn't</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="what-id-tell-another-company">What I'd tell another company</h2>
+<ol>
+<li><strong>Write tests from day one.</strong> Going from 2 to 7,333 is what made this speed bearable. If you have two tests today, start there.</li>
+<li><strong>Review becomes the bottleneck.</strong> Require a second person on risky files before you speed up. We didn't, and that's the first thing to copy from this guide and not from us.</li>
+<li><strong>Tests share the author's blind spots.</strong> Agents wrote most of the tests and the code. Separate review rounds still found real problems that every test had passed.</li>
+<li><strong>Measure before you start.</strong> We can count branches because git remembers. Nobody can go back and count hours or dollars.</li>
+</ol>
+<h2 id="what-comes-next">What comes next</h2>
+<p>The parts we skipped: required review on risky files, a record of agent cost, and the <a href="10-measure-it.html">six numbers</a> every month. When there are three months of those, this page gets a proper before and after.</p>
+<p>Used this guide in your company? <a href="https://github.com/arafatomer66/software-factory/issues">Open an issue</a> with your numbers, the bad ones too.</p></article></div></main>
+<footer><div class="wrap">The idea comes from <a href="https://www.youtube.com/watch?v=WOhJflEz3mY">software factory explained by a Senior Engineer</a> by theSeniorDev. This project isn't connected to them. <a href="https://github.com/arafatomer66/software-factory/blob/main/LICENSE">MIT license</a>.</div></footer>
+</body>
+</html>

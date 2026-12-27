@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check গুলো | Software Factory</title>
+<meta name="description" content="সব লাইন না পড়েও যাতে নিশ্চিন্তে থাকেন">
+<meta property="og:title" content="Check গুলো | Software Factory">
+<meta property="og:description" content="সব লাইন না পড়েও যাতে নিশ্চিন্তে থাকেন">
+<meta property="og:image" content="https://arafatomer66.github.io/software-factory/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://arafatomer66.github.io/software-factory/guide/05-the-checks.html">
+<link rel="alternate" hreflang="bn" href="https://arafatomer66.github.io/software-factory/bn/guide/05-the-checks.html">
+<link rel="icon" href="../../assets/icon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><nav class="wrap" aria-label="Main"><a class="brand" href="../index.html">Software Factory</a><a href="../index.html#ready">তৈরি?</a><a href="../index.html#plan">90 দিন</a><a href="../index.html#cost">খরচ</a><a href="../index.html#templates">Template</a><a href="../guide/01-the-idea.html" aria-current="page">গাইড</a><a href="https://github.com/arafatomer66/software-factory">GitHub</a><a class="lang" lang="en" hreflang="en" href="../../guide/05-the-checks.html">English</a></nav></header>
+<main><div class="wrap doc"><nav class="side" aria-label="Guide"><a href="01-the-idea.html">1. আইডিয়াটা কী</a><a href="02-are-you-ready.html">2. আপনার কোম্পানি কি তৈরি?</a><a href="03-people.html">3. মানুষ</a><a href="04-the-line.html">4. লাইনটা</a><a href="05-the-checks.html" aria-current=page>5. Check গুলো</a><a href="06-risk-and-safety.html">6. রিস্ক আর নিরাপত্তা</a><a href="07-set-it-up-on-github.html">7. GitHub এ বসানো</a><a href="08-rollout-90-days.html">8. 90 দিনের প্ল্যান</a><a href="09-cost-and-budget.html">9. খরচ আর বাজেট</a><a href="10-measure-it.html">10. মাপা</a><a href="11-when-agents-get-stuck.html">11. Agent আটকে গেলে</a><a href="12-the-working-model.html">12. চালানোর মতো model</a><a href="13-case-study.html">13. Case study: ShareDeal</a></nav><article><h1 id="5-check">5. Check গুলো</h1>
+<p>এটাই সবচেয়ে জরুরি অংশ, setup এর বেশিরভাগ সময় এখানেই দিন। Check দুর্বল হলে factory শুধু আরও তাড়াতাড়ি bug release করবে।</p>
+<p>এমন check নিন যেটা প্রতিবার একই উত্তর দেয়। এক agent দিয়ে আরেক agent এর কাজ দেখালে লাভ আছে, কিন্তু ওটা দ্বিতীয় মতামত, দরজা না।</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>কী ধরে</th>
+<th>যে tool দেখতে পারেন</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Protected file</td>
+<td>পাস করার জন্য agent পুরনো test বা নিয়ম বদলালে</td>
+<td>Code owner, আর আমাদের <a href="https://github.com/arafatomer66/software-factory/blob/main/examples/github/factory-checks.yml">starter workflow</a></td>
+</tr>
+<tr>
+<td>Lint আর type</td>
+<td>ছোটখাটো ভুল</td>
+<td>ESLint আর TypeScript, Ruff আর mypy, PHPStan</td>
+</tr>
+<tr>
+<td>জটিলতা, একই কোড দুইবার, মরা কোড</td>
+<td>যে জঞ্জাল মানুষ আর agent দুজনকেই ধীর করে</td>
+<td>JavaScript আর TypeScript এ fallow, অনেক ভাষায় SonarQube</td>
+</tr>
+<tr>
+<td>End to end test</td>
+<td>ভাঙা feature</td>
+<td>Playwright, Cypress</td>
+</tr>
+<tr>
+<td>Secret আর package</td>
+<td>ফাঁস হওয়া key, রিস্কি নতুন dependency</td>
+<td>Gitleaks, Dependabot, Semgrep</td>
+</tr>
+<tr>
+<td><strong>Fix এর প্রমাণ</strong></td>
+<td>যে test কিছুই প্রমাণ করে না</td>
+<td>নতুন test টা পুরনো কোডে চালান</td>
+</tr>
+<tr>
+<td>আগে আর পরে</td>
+<td>Fix যা বদলানোর কথা না তা বদলালে</td>
+<td>প্রতি pull request এ screenshot</td>
+</tr>
+<tr>
+<td>নিয়মের প্রমাণ</td>
+<td>বিরল কোনো ক্রমে ভেঙে যাওয়া payment এর নিয়ম</td>
+<td>TLA+, property test</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="fix">Fix এর প্রমাণ</h2>
+<p>Agent রা এমন test লিখতে ভালোবাসে যেটা সবসময় পাস করে। তাই নতুন test দুইবার চলে। <strong>পুরনো কোডে fail</strong> করতে হবে, <strong>নতুন কোডে pass</strong> করতে হবে। দুটোতেই পাস করলে change ফেরত যায়।</p>
+<p>এটা নিখুঁত না। হাস্যকর কোনো কারণে পুরনো কোডে fail করলেও, যেমন একটা import নেই, সেটা গোনা হয়ে যায়। Reviewer এটাও খেয়াল করে।</p>
+<h2 id="_1">নিয়মের প্রমাণ</h2>
+<p>কিছু নিয়ম কখনো ভাঙা যাবে না, যেমন "5 সেকেন্ডের মধ্যে কেউ দুইবার টাকা দেবে না"। সাধারণ test একটা উদাহরণ দেখে। <a href="https://github.com/arafatomer66/software-factory/blob/main/demo/app/rules/check_payments.py">আমাদের উদাহরণটা</a> দুইজন user এর তিনটা click, মাঝে পাঁচ রকম বিরতি, এভাবে মোট 1,000 রকম ক্রম চালিয়ে দেখে।</p>
+<p>ওই কেসগুলোর জন্য এটা আসল প্রমাণ, তার বাইরে কিছু না। TLA+ একই ধরনের কাজ করে অনেক বড় system এর model নিয়ে।</p>
+<h2 id="unit-test-end-to-end-test">Unit test নাকি end to end test?</h2>
+<p>ভিডিওতে end to end test এর কথা বলা হয়েছে, কারণ কোড এত তাড়াতাড়ি বদলায় যে ছোট unit test এর পেছনে token খরচ পোষায় না। আমি বলব login, checkout আর payment এর end to end test দিয়ে শুরু করুন, তারপর প্রতিটা bug fix এর সাথে একটা করে regression test চান।</p>
+<p>প্রতি release এ ছোট একটা জরুরি সেট চালান, পুরোটা চালান রাতে। বড় test চালাতে টাকা লাগে।</p>
+<h2 id="_2">কোনটার পর কোনটা</h2>
+<ol>
+<li>এখন যে test আছে সেগুলো, প্রতি pull request এ বাধ্যতামূলক।</li>
+<li>Lint আর type।</li>
+<li>Protected file আর code owner।</li>
+<li>যে তিনটা জিনিস ভাঙলে সবচেয়ে বেশি কষ্ট, তার end to end test।</li>
+<li>Fix এর প্রমাণ।</li>
+<li>একই কোড দুইবার, মরা কোড আর জটিলতা। শুরুতে শুধু বদলানো ফাইলে চালান, নাহলে পুরনো codebase সবখানে fail করবে।</li>
+</ol>
+<p>পরের পাতা: <a href="06-risk-and-safety.html">রিস্ক আর নিরাপত্তা</a></p></article></div></main>
+<footer><div class="wrap">ধারণাটা এসেছে theSeniorDev এর <a href="https://www.youtube.com/watch?v=WOhJflEz3mY">এই ভিডিও</a> থেকে। তাদের সাথে এই project এর কোনো সম্পর্ক নেই। <a href="https://github.com/arafatomer66/software-factory/blob/main/LICENSE">MIT license</a>.</div></footer>
+</body>
+</html>

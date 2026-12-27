@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case study: ShareDeal | Software Factory</title>
+<meta name="description" content="আসল সংখ্যা, আর এতে যা প্রমাণ হয় না">
+<meta property="og:title" content="Case study: ShareDeal | Software Factory">
+<meta property="og:description" content="আসল সংখ্যা, আর এতে যা প্রমাণ হয় না">
+<meta property="og:image" content="https://arafatomer66.github.io/software-factory/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://arafatomer66.github.io/software-factory/guide/13-case-study.html">
+<link rel="alternate" hreflang="bn" href="https://arafatomer66.github.io/software-factory/bn/guide/13-case-study.html">
+<link rel="icon" href="../../assets/icon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><nav class="wrap" aria-label="Main"><a class="brand" href="../index.html">Software Factory</a><a href="../index.html#ready">তৈরি?</a><a href="../index.html#plan">90 দিন</a><a href="../index.html#cost">খরচ</a><a href="../index.html#templates">Template</a><a href="../guide/01-the-idea.html" aria-current="page">গাইড</a><a href="https://github.com/arafatomer66/software-factory">GitHub</a><a class="lang" lang="en" hreflang="en" href="../../guide/13-case-study.html">English</a></nav></header>
+<main><div class="wrap doc"><nav class="side" aria-label="Guide"><a href="01-the-idea.html">1. আইডিয়াটা কী</a><a href="02-are-you-ready.html">2. আপনার কোম্পানি কি তৈরি?</a><a href="03-people.html">3. মানুষ</a><a href="04-the-line.html">4. লাইনটা</a><a href="05-the-checks.html">5. Check গুলো</a><a href="06-risk-and-safety.html">6. রিস্ক আর নিরাপত্তা</a><a href="07-set-it-up-on-github.html">7. GitHub এ বসানো</a><a href="08-rollout-90-days.html">8. 90 দিনের প্ল্যান</a><a href="09-cost-and-budget.html">9. খরচ আর বাজেট</a><a href="10-measure-it.html">10. মাপা</a><a href="11-when-agents-get-stuck.html">11. Agent আটকে গেলে</a><a href="12-the-working-model.html">12. চালানোর মতো model</a><a href="13-case-study.html" aria-current=page>13. Case study: ShareDeal</a></nav><article><h1 id="13-case-study-sharedeal">13. Case study: ShareDeal</h1>
+<p>ShareDeal ঢাকার একটা online shop, যেখানে মানুষ দল বেঁধে কেনে। 2026 এর সেপ্টেম্বরের মাঝামাঝি থেকে টিম coding agent দিয়ে backend বানানো শুরু করে। আমি নিজে এখানে কাজ করি। তাই এটা ভেতরের মানুষের লেখা, বাইরের কারও যাচাই না।</p>
+<p><strong>এটা পুরো factory না।</strong> কোন কাজ হবে সেটা এখনো মানুষ বাছে, আর প্রতিটা agent হাতে চালু করে। লাইনের মাঝখানটা কী পারে, আর বাকিটা না থাকলে কী বাদ পড়ে, সেটা এখানে দেখা যায়।</p>
+<h2 id="_1">আগে আর পরে</h2>
+<p>একটা repo, 27 ডিসেম্বর 2026 এ তার git আর pull request এর ইতিহাস থেকে গোনা।</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align: right;">আগে</th>
+<th style="text-align: right;">পরে</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>সময়</td>
+<td style="text-align: right;">5 এপ্রিল থেকে 31 আগস্ট</td>
+<td style="text-align: right;">15 সেপ্টেম্বর থেকে 27 ডিসেম্বর</td>
+</tr>
+<tr>
+<td>দিন</td>
+<td style="text-align: right;">148</td>
+<td style="text-align: right;">103</td>
+</tr>
+<tr>
+<td>Merge হওয়া pull request</td>
+<td style="text-align: right;">66</td>
+<td style="text-align: right;">980</td>
+</tr>
+<tr>
+<td>এর মধ্যে agent দিয়ে বানানো বলে চিহ্ন আছে</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">969</td>
+</tr>
+<tr>
+<td>Merge হওয়া আলাদা branch</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">872</td>
+</tr>
+<tr>
+<td><strong>প্রতি 30 দিনে merge হওয়া branch</strong></td>
+<td style="text-align: right;"><strong>9</strong></td>
+<td style="text-align: right;"><strong>254</strong></td>
+</tr>
+<tr>
+<td>সাধারণ একটা pull request এ বদলানো ফাইল</td>
+<td style="text-align: right;">10.5</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td><strong>শেষে automated test</strong></td>
+<td style="text-align: right;"><strong>2</strong></td>
+<td style="text-align: right;"><strong>7,333</strong></td>
+</tr>
+<tr>
+<td>শিরোনামে "fix" বা "bug" আছে এমন pull request</td>
+<td style="text-align: right;">15%</td>
+<td style="text-align: right;">16%</td>
+</tr>
+<tr>
+<td>অন্য একটাকে ফিরিয়ে নেওয়া pull request</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table></div>
+<p>সবচেয়ে ন্যায্য হিসাব branch এরটা। 980 এর মধ্যে 89টা pull request শুধু তৈরি কাজ staging থেকে production এ নিয়েছে, branch এর হিসাবে সেগুলো নেই। ডজনখানেক commit সরাসরি main branch এ গেছে, সেগুলো গোনা হয়নি। Dependency bot এর update ও না।</p>
+<h2 id="_2">এতে যা প্রমাণ হয় না</h2>
+<ul>
+<li><strong>27 গুণ বেশি লাভ হয়নি।</strong> একটা branch এ এক লাইনও থাকতে পারে, পুরো একটা feature ও থাকতে পারে। বিক্রি, কাস্টমার বা মান এখানে মাপা হয়নি।</li>
+<li><strong>সব কৃতিত্ব agent এর না।</strong> দুই সময়ে আলাদা মানুষ কাজ করেছে, আর কোম্পানি তখন নতুন feature ছাড়তে জোর দিচ্ছিল।</li>
+<li><strong>Fix এর হার শুধু একটা ইঙ্গিত।</strong> শিরোনামের শব্দ গোনা হয়েছে। Bug কতটা খারাপ ছিল, বা কয়টা এখনো লুকিয়ে আছে, সেটা এতে নেই।</li>
+<li><strong>খরচ কত, জানা নেই।</strong> Agent এর বিল বা প্রতি fix এর সময় প্রথম দিন থেকে কেউ লিখে রাখেনি। তাই খরচ উঠেছে কিনা বলা যাচ্ছে না।</li>
+</ul>
+<h2 id="_3">কী কী ছিল</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>লাইনের অংশ</th>
+<th>ShareDeal এ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agent এর নিয়ম</td>
+<td>প্রথম কয়েক দিন থেকেই <code>CLAUDE.md</code>, stack আর কী কখনো করা যাবে না তা সহ</td>
+</tr>
+<tr>
+<td>Implementer</td>
+<td>Coding agent, প্রতিটা আলাদা branch এ</td>
+</tr>
+<tr>
+<td>Check</td>
+<td>Feature এর সাথে সাথে বেড়ে ওঠা test</td>
+</tr>
+<tr>
+<td>Staging</td>
+<td>বেশিরভাগ change আগে এখানে যায়, সব না</td>
+</tr>
+<tr>
+<td>Production</td>
+<td>প্রতিটা release এ একজন মানুষ হ্যাঁ বলে</td>
+</tr>
+<tr>
+<td>Triage, ticket, prioritizer</td>
+<td>মানুষ করে</td>
+</tr>
+<tr>
+<td>দ্বিতীয় একজনের review</td>
+<td><strong>দুর্বল জায়গা।</strong> বানানো তাড়াতাড়ি হয়েছে, review হয়নি</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="_4">অন্য কোম্পানিকে যা বলব</h2>
+<ol>
+<li><strong>প্রথম দিন থেকে test লিখুন।</strong> 2 থেকে 7,333 এ যাওয়ার কারণেই এই গতি সামলানো গেছে। আজ আপনার দুইটা test থাকলে, ওখান থেকেই শুরু করুন।</li>
+<li><strong>Review এ গিয়ে সব আটকায়।</strong> গতি বাড়ানোর আগে রিস্কি ফাইলে দ্বিতীয় একজনের review বাধ্যতামূলক করুন। আমরা করিনি। এটা আমাদের থেকে না শিখে এই গাইড থেকে শিখুন।</li>
+<li><strong>যে লেখে তার ভুল test এও থাকে।</strong> বেশিরভাগ কোড আর test দুটোই agent লিখেছে। সব test পাস করার পরও আলাদা review তে আসল সমস্যা ধরা পড়েছে।</li>
+<li><strong>শুরুর আগেই মাপুন।</strong> Git মনে রাখে বলে branch গুনতে পারছি। কত ঘণ্টা বা কত ডলার গেছে, পেছনে ফিরে সেটা আর গোনা যায় না।</li>
+</ol>
+<h2 id="_5">এরপর কী</h2>
+<p>যে অংশগুলো বাদ পড়েছে: রিস্কি ফাইলে বাধ্যতামূলক review, agent এর খরচের হিসাব, আর প্রতি মাসে <a href="10-measure-it.html">ছয়টা সংখ্যা</a>। তিন মাসের হিসাব জমলে এই পাতায় ঠিকঠাক আগে আর পরের তুলনা বসবে।</p>
+<p>আপনার কোম্পানিতে এই গাইড কাজে লাগিয়েছেন? সংখ্যা সহ <a href="https://github.com/arafatomer66/software-factory/issues">একটা issue খুলুন</a>, খারাপগুলো সহ।</p></article></div></main>
+<footer><div class="wrap">ধারণাটা এসেছে theSeniorDev এর <a href="https://www.youtube.com/watch?v=WOhJflEz3mY">এই ভিডিও</a> থেকে। তাদের সাথে এই project এর কোনো সম্পর্ক নেই। <a href="https://github.com/arafatomer66/software-factory/blob/main/LICENSE">MIT license</a>.</div></footer>
+</body>
+</html>

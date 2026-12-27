@@ -64,3 +64,5 @@ The complexity, duplicate and dead code checks only read Python. Dead code is ma
 ## What it leaves out
 
 It builds one ticket at a time, reads reports from files, shows before and after as text, and "production" is a branch on your machine. It's been run on the demo shop with real agents, not yet on a big codebase.
+
+Next: [Case study](13-case-study.md)

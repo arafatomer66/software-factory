@@ -1,0 +1,99 @@
+<div class="hero"><div class="wrap">
+  <h1>আপনার কোম্পানিতে software factory বসান।</h1>
+  <p>AI agent রা bug report থেকে test করা fix বানায়। নিয়ম ঠিক করে আর রিস্কি change এ অনুমতি দেয় আপনার মানুষ। 90 দিনে নিরাপদে এটা কীভাবে দাঁড় করাবেন, এই গাইডে সেটাই আছে।</p>
+  <div class="actions"><a class="button" href="#ready">আপনি কি তৈরি?</a><a class="button quiet" href="guide/07-set-it-up-on-github.html">বসানোর ধাপ দেখুন</a></div>
+  <div class="player">
+    <h2>একটা report বেছে নিন, দেখুন কোথায় কোথায় যায়</h2>
+    <div class="reports">{buttons}</div>
+    <ol class="stations">{stations}</ol>
+    <ul class="log" lang="en" aria-live="polite"></ul>
+    <p class="outcome"></p>
+  </div>
+</div></div>
+
+<section id="ready"><div class="wrap">
+  <h2>আপনার কোম্পানি কি তৈরি?</h2>
+  <p class="lead">পুরো কোম্পানি না, একটা product নিয়ে ভাবুন। আজ যেটা সত্যি সেটায় টিক দিন।</p>
+  <form class="ready">
+    <div class="ticks">
+      <label><input type="checkbox" data-fix="base">নতুন developer এক ঘণ্টার মধ্যে app আর test চালাতে পারে</label>
+      <label><input type="checkbox" data-fix="base">প্রতি pull request এ test চলে, আর মানুষ সেগুলো বিশ্বাস করে</label>
+      <label><input type="checkbox" data-fix="base">Login, checkout বা payment ভাঙলে test ধরবে</label>
+      <label><input type="checkbox" data-fix="base">Check পাস না করলে main এ কিছু ঢোকে না</label>
+      <label><input type="checkbox" data-fix="base">খারাপ release কয়েক মিনিটে ফেরানো যায়</label>
+      <label><input type="checkbox" data-fix="place">সব bug এক জায়গায় আসে</label>
+      <label><input type="checkbox" data-fix="volume">মাসে অন্তত 20টা ছোট bug বা fix থাকে</label>
+      <label><input type="checkbox" data-fix="owner">একজন senior engineer 90 দিন অর্ধেক সময় দিতে পারবে</label>
+    </div>
+    <div class="verdict" aria-live="polite"><b></b><p></p><a class="button dark" href="guide/02-are-you-ready.html">আরও পড়ুন</a></div>
+  </form>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2>এক ছবিতে পুরো লাইন</h2>
+  <p class="lead">বেশিরভাগ tool হয়তো আপনার আছেই: issue tracker, CI, code review আর staging। Agent রা বসে এগুলোর মাঝখানে।</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Factory র ছবি"><img class="graph" src="../assets/factory.svg" width="1520" height="990" alt="Report যায় triage, refinement, prioritizer, implementer, quality check, pull request আর AI reviewer এর ভেতর দিয়ে। কম রিস্কের change সোজা staging এ যায়, বেশি রিস্কেরটা আগে নিয়মের প্রমাণ আর একজন engineer এর কাছে। তারপর QA agent, production, আর আবার নতুন report।"></div>
+</div></section>
+
+<section id="plan"><div class="wrap">
+  <h2>90 দিন, চার ধাপ, একটা সিদ্ধান্ত</h2>
+  <p class="lead">একটা product, একটা টিম, একজন owner। প্রতি ধাপের শেষে একটা gate, পার না হলে ওখানেই থাকুন।</p>
+  <ol class="phases">
+    <li><small>সপ্তাহ 1 থেকে 3</small><h3>তৈরি হওয়া</h3><p>এখনকার অবস্থা মাপুন। নিয়ম লিখুন, check বাধ্যতামূলক করুন, রিস্ক ঠিক করুন।</p><p class="gate"><b>এগোবেন যখন</b> main এ check বাধ্যতামূলক আর kill switch কাজ করে।</p></li>
+    <li><small>সপ্তাহ 4 থেকে 7</small><h3>প্রথম fix</h3><p>আপনার বাছাই করা ছোট bug agent ঠিক করে। প্রতিটা পড়ে merge করে মানুষ।</p><p class="gate"><b>এগোবেন যখন</b> শেষ 20টার 14টা যেমন ছিল তেমনই merge হয়েছে, একটাও ফেরাতে হয়নি।</p></li>
+    <li><small>সপ্তাহ 8 থেকে 11</small><h3>লাইন ভরা</h3><p>AI reviewer যোগ করুন, তারপর triage। Reviewer রা যতটা পারে, ততটাই বাড়ান।</p><p class="gate"><b>এগোবেন যখন</b> 10 বারে 9 বার triage আর মানুষের মত মেলে।</p></li>
+    <li><small>সপ্তাহ 12 থেকে 13</small><h3>সিদ্ধান্ত</h3><p>শুরুর সাথে মেলান। টিমকে জিজ্ঞেস করুন তারা আগের মতো ফিরতে চায় কিনা।</p><p class="gate"><b>তারপর</b> বাড়ান, এই সাইজেই থাকুন, বা থামুন।</p></li>
+  </ol>
+  <p class="note">Gate গুলো শুরুর হিসাব, ইন্ডাস্ট্রির সংখ্যা না। <a href="guide/08-rollout-90-days.html">পুরো প্ল্যান দেখুন</a>।</p>
+</div></section>
+
+<section id="example"><div class="wrap">
+  <h2>সত্যিকারের উদাহরণ: ShareDeal</h2>
+  <p class="lead">ঢাকার এই online shop 2026 এর সেপ্টেম্বরে agent দিয়ে backend বানানো শুরু করে। সংখ্যাগুলো তাদের git এর ইতিহাস থেকে।</p>
+  <div class="table"><table><thead><tr><th></th><th>আগে</th><th>পরে</th></tr></thead><tbody>
+    <tr><td>প্রতি 30 দিনে merge হওয়া branch</td><td>9</td><td><b>254</b></td></tr>
+    <tr><td>Automated test</td><td>2</td><td><b>7,333</b></td></tr>
+    <tr><td>শিরোনাম দেখে fix মনে হয় এমন pull request</td><td>15%</td><td>16%</td></tr>
+  </tbody></table></div>
+  <p>এটা পুরো factory না, আর বেশি branch মানেই বেশি লাভ না। বানানোর সাথে review তাল রাখতে পারেনি। আমি ওখানে কাজ করি, তাই এটা বাইরের কারও যাচাই না। <a href="guide/13-case-study.html">পুরোটা পড়ুন</a></p>
+</div></section>
+
+<section id="cost"><div class="wrap">
+  <h2>খরচ উঠবে?</h2>
+  <p class="lead">বড় খরচ মানুষ, token না। নিচের সংখ্যাগুলো বানানো, নিজেরটা বসান।</p>
+  <form class="calc">
+    <div class="inputs">
+      <label>মাসে report<input name="reports" type="number" min="0" value="100"></label>
+      <label>মাসে merge হওয়া fix<input name="fixes" type="number" min="0" value="50"></label>
+      <label>হাতে করলে প্রতি fix এ ঘণ্টা<input name="hand" type="number" min="0" step="0.25" value="2.5"></label>
+      <label>একটা review করতে ঘণ্টা<input name="review" type="number" min="0" step="0.25" value="0.5"></label>
+      <label>Engineer এর ঘণ্টার খরচ ($)<input name="rate" type="number" min="0" value="8"></label>
+      <label>প্রতি report এ agent আর CI ($)<input name="agent" type="number" min="0" step="0.1" value="2"></label>
+      <label>Factory owner এর মাসে ঘণ্টা<input name="owner" type="number" min="0" value="80"></label>
+    </div>
+    <div class="result" aria-live="polite">
+      <output id="net"></output><p id="netlabel"></p>
+      <dl><dt>ঘণ্টা বাঁচল</dt><dd id="hours"></dd><dt>টাকার হিসাবে</dt><dd id="worth"></dd><dt>Agent আর CI</dt><dd id="agents"></dd><dt>Owner এর সময়</dt><dd id="ownercost"></dd></dl>
+      <p class="note">বেঁচে যাওয়া ঘণ্টা তখনই টাকা, যখন সেটা কাজে লাগান।</p>
+    </div>
+  </form>
+  <div class="cheaper">
+    <div><h3>Agent এর বিল কম রাখুন</h3><p>বাছাইয়ে সস্তা model, কোডে শক্তিশালী model দিন। ছয়টা demo bug এ ফল একই ছিল, খরচ {saving} কম। ছোট একটা app এ একবার করে চালানো। তাই কোনটা সস্তা সেটা বিশ্বাস করুন, ঠিক কত সেটা না।</p><p><a href="guide/09-cost-and-budget.html">খরচ কমানোর সাতটা উপায়</a></p></div>
+    <img src="../assets/cost.svg" width="960" height="470" alt="ছয়টা report এ মেশানো model এ ${mixed}, সবকিছুতে Opus দিলে ${opus}">
+  </div>
+</div></section>
+
+<section id="templates"><div class="wrap">
+  <h2>এগুলো copy করুন</h2>
+  <p class="lead">সিদ্ধান্তের জন্য কাগজপত্র, আর repo র জন্য ফাইল। Repo র ফাইলগুলো ইংরেজিতে, কারণ agent এগুলো পড়ে।</p>
+  <div class="files">
+    <div><h3>মিটিং এর জন্য</h3><ul>{documents}</ul></div>
+    <div><h3>Repo র জন্য</h3><ul>{workflows}</ul></div>
+  </div>
+</div></section>
+
+<section id="guide"><div class="wrap">
+  <h2>গাইডটা পড়ুন</h2>
+  <p class="lead">তেরোটা ছোট পাতা, যেটা যখন লাগবে সেই ক্রমে।</p>
+  <ul class="pages">{pages}</ul>
+</div></section>
