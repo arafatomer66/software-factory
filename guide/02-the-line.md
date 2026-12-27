@@ -34,6 +34,6 @@ A file nobody listed counts as high.
 
 ## What this small version leaves out
 
-One ticket at a time, not many in parallel. Reports are files, not Slack or Sentry hooks. The before and after view is text, not screenshots. Observability is a short summary in `status`. "Production" is a local main branch. All of that is wiring you add for your own stack.
+One ticket at a time, not many in parallel. Reports are files, not Slack or Sentry hooks. The before and after view is text, not screenshots. Observability is a short summary in `status`, with the cost. "Production" is a local main branch. All of that is wiring you add for your own stack.
 
 Next: [The checks](03-the-checks.md)

@@ -1,4 +1,4 @@
-"""Draws the factory graph: python3 assets/draw.py writes assets/factory.svg"""
+"""Draws the factory graph: python3 assets/draw_graph.py writes assets/factory.svg"""
 from html import escape
 from pathlib import Path
 

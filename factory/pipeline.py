@@ -7,7 +7,7 @@ from collections import Counter
 from pathlib import Path
 
 from factory import gates
-from factory.agents import AgentError
+from factory.agents import MODELS, AgentError
 
 DONE = {"not_a_bug", "duplicate", "released"}
 
@@ -48,12 +48,16 @@ class Factory:
             git(self.workspace, "clone", "-q", "--no-hardlinks", str(Path(app).resolve()), "main")
             git(self.main, "remote", "remove", "origin")
             git(self.main, "checkout", "-q", "-B", "main")
+            if not (self.main / "factory.json").exists():
+                shutil.rmtree(self.main)
+                raise SystemExit("factory.json isn't committed in your app yet. Commit it, then run again.")
         else:
             shutil.copytree(app, self.main, ignore=shutil.ignore_patterns("__pycache__"))
             git(self.main, "init", "-q")
             git(self.main, "checkout", "-q", "-B", "main")
             git(self.main, "add", "-A")
             git(self.main, "commit", "-q", "-m", "Start")
+        self.prepare(self.main)
 
     # state
 
@@ -74,7 +78,13 @@ class Factory:
 
     def ask(self, role, ticket, cwd=None, /, **context):
         self.check_switch()
-        return self.agents.run(role, ticket["id"], context, cwd or self.main)
+        model = {**MODELS, **self.config.get("models", {})}[role]
+        try:
+            return self.agents.run(role, ticket["id"], context, cwd or self.main, model)
+        finally:
+            costs = ticket.setdefault("cost", {})
+            costs[role] = costs.get(role, 0) + self.agents.last_cost
+            self.update(ticket)
 
     # the line
 
@@ -120,9 +130,12 @@ class Factory:
 
     def build(self, ticket):
         branch, tree = f"factory/{ticket['id']}", self.workspace / "trees" / ticket["id"]
-        regression = f"tests/test_{ticket['id'].lower().replace('-', '_')}.py"
+        pattern = self.config.get("regression_test", "tests/test_{ticket}.py")
+        regression = pattern.format(ticket=ticket["id"].lower().replace("-", "_"))
         self.drop_tree(tree)
         git(self.main, "worktree", "add", "-q", "-B", branch, str(tree), "main")
+        self.prepare(tree)
+        self.update(ticket, regression=regression)
         problems = self.implement(ticket, tree, regression)
         if problems:
             self.log(ticket, "escalate", f"stuck after {self.config['max_attempts']} attempts")
@@ -146,7 +159,7 @@ class Factory:
 
     def review(self, ticket, tree, branch):
         files = self.changed(tree)
-        source = [f for f in files if not f.startswith("tests/")]
+        source = [f for f in files if f != ticket["regression"]]
         radius = gates.blast_radius(source, self.config)
         diff = git(tree, "diff", "main")
         preview = self.preview_diff(tree)
@@ -157,7 +170,7 @@ class Factory:
             self.log(ticket, "review", f"rejected. {'; '.join(answer['problems'])}")
             return self.update(ticket, "needs_human")
         self.log(ticket, "review", f"AI reviewer approved, blast radius {radius}")
-        if radius == "high" and not self.rules_hold(ticket, tree):
+        if radius == "high" and "rules" in self.config["commands"] and not self.rules_hold(ticket, tree):
             return self.update(ticket, "needs_human")
         if radius in self.config["auto_merge"]:
             return self.release(ticket)
@@ -184,6 +197,7 @@ class Factory:
         self.drop_tree(staging)
         git(self.main, "worktree", "add", "-q", "-B", "staging", str(staging), "main")
         try:
+            self.prepare(staging)
             git(staging, "merge", "-q", "--no-ff", "-m", f"Merge {ticket['id']}", f"factory/{ticket['id']}")
             if not self.staging_passes(ticket, staging):
                 return self.update(ticket, "needs_human")
@@ -199,6 +213,8 @@ class Factory:
         commands = self.config["commands"]
         problems = gates.static_problems(staging, self.config)
         for name in ["smoke", "tests"] + (["rules"] if ticket["radius"] == "high" else []):
+            if name not in commands:
+                continue
             passed, output = gates.run_command(commands[name], staging)
             if not passed:
                 problems.append(f"{name} failed:\n{output}")
@@ -206,7 +222,7 @@ class Factory:
             self.log(ticket, "staging", problems[0])
             return False
         self.log(ticket, "staging", "all checks passed")
-        _, screen = gates.run_command(commands["preview"], staging)
+        screen = self.preview(staging)
         answer = self.ask("qa", ticket, staging, acceptance="\n".join(ticket["acceptance"]), app_output=screen)
         self.log(ticket, "qa", f"{'passed' if answer['passed'] else 'failed'}. {answer['notes']}")
         return answer["passed"]
@@ -225,10 +241,24 @@ class Factory:
         lines = [ticket["title"], f"Scope: {ticket['scope']}", "Steps:", *ticket["steps"], "Done when:"]
         return "\n".join(lines + ticket["acceptance"])
 
+    def prepare(self, tree):
+        """Install what the app needs, if factory.json has a setup command."""
+        command = self.config["commands"].get("setup")
+        if command:
+            passed, output = gates.run_command(command, tree, timeout=900)
+            if not passed:
+                raise RuntimeError(f"setup failed: {output}")
+            # Drop what setup changed, like a new lockfile. Ignored folders such as node_modules stay.
+            git(tree, "checkout", "-q", "--", ".")
+            git(tree, "clean", "-fdq")
+
+    def preview(self, tree):
+        command = self.config["commands"].get("preview")
+        return gates.run_command(command, tree)[1] if command else ""
+
     def preview_diff(self, tree):
         """The text version of before and after screenshots."""
-        command = self.config["commands"]["preview"]
-        before, after = (gates.run_command(command, place)[1].splitlines() for place in (self.main, tree))
+        before, after = self.preview(self.main).splitlines(), self.preview(tree).splitlines()
         return "\n".join(difflib.unified_diff(before, after, "before", "after", lineterm="", n=0))
 
     def write_pull_request(self, ticket, diff, preview, answer):
@@ -252,4 +282,16 @@ class Factory:
         built = [t["attempts"] for t in tickets if "attempts" in t]
         if built:
             lines.append(f"Attempts per ticket: {sum(built) / len(built):.1f}")
+        lines += self.cost_report(tickets)
         return "\n".join(lines)
+
+    def cost_report(self, tickets):
+        """What Claude Code says each call cost at API prices. Empty for the offline demo."""
+        roles = Counter()
+        for ticket in tickets:
+            roles.update(ticket.get("cost", {}))
+        total = sum(roles.values())
+        if not total:
+            return []
+        lines = ["", f"Agent cost: ${total:.2f} for {len(tickets)} reports, ${total / len(tickets):.2f} each"]
+        return lines + [f"  {role:<10} ${cost:.2f}" for role, cost in roles.most_common()]

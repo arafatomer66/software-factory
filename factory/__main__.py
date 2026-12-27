@@ -1,5 +1,7 @@
-"""Command line: python3 -m factory demo | run | status | approve | stop | resume"""
+"""Command line: python3 -m factory demo | init | run | status | approve | stop | resume"""
 import argparse
+import functools
+import json
 import shutil
 import sys
 from pathlib import Path
@@ -8,6 +10,7 @@ from factory.agents import ClaudeAgents, ReplayAgents
 from factory.pipeline import Factory, Stopped
 
 ROOT = Path(__file__).resolve().parent.parent
+say = functools.partial(print, flush=True)  # show progress live, also when piped to a file
 
 
 def parse():
@@ -15,6 +18,7 @@ def parse():
     parser.add_argument("--workspace", help="where the copy of the app lives (default .factory/live)")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("demo", help="offline run with recorded agents, starts fresh every time")
+    commands.add_parser("init", help="add starter files to your app").add_argument("app")
     run = commands.add_parser("run", help="run with real Claude agents, uses your plan or API credit")
     run.add_argument("--app", default=str(ROOT / "demo/app"), help="folder with a factory.json")
     run.add_argument("--issues", default=str(ROOT / "demo/issues"), help="folder of issue files")
@@ -30,7 +34,7 @@ def demo():
     from demo.replay import SCRIPT
     workspace = ROOT / ".factory/demo"
     shutil.rmtree(workspace, ignore_errors=True)
-    factory = Factory(workspace, ReplayAgents(SCRIPT))
+    factory = Factory(workspace, ReplayAgents(SCRIPT), say)
     factory.setup(ROOT / "demo/app")
     print("The recorded agents get to work\n")
     factory.run(ROOT / "demo/issues")
@@ -39,12 +43,32 @@ def demo():
     print(f"\n{factory.report()}\n\nPull requests to read: {workspace / 'pull-requests'}")
 
 
+def init(app):
+    """Add factory.json and CLAUDE.md to an app. Never replaces a file."""
+    app = Path(app).expanduser()
+    if not app.is_dir():
+        sys.exit(f"{app} isn't a folder")
+    kind = "node" if (app / "package.json").exists() else "python"
+    config = json.loads((ROOT / f"templates/factory.{kind}.json").read_text())
+    config["source_dir"] = next((d for d in ("src", "app", "lib", app.name) if (app / d).is_dir()), ".")
+    for name, text in (("factory.json", json.dumps(config, indent=2) + "\n"),
+                       ("CLAUDE.md", (ROOT / "templates/CLAUDE.md").read_text())):
+        if (app / name).exists():
+            print(f"Kept your {name}")
+        else:
+            (app / name).write_text(text)
+            print(f"Added {name}, a {kind} starter" if name == "factory.json" else f"Added {name}, fill it in")
+    print("Next: check both files, commit them, then run the factory with --app")
+
+
 def main():
     args = parse()
     if args.command == "demo":
         return demo()
+    if args.command == "init":
+        return init(args.app)
     workspace = Path(args.workspace or ROOT / ".factory/live")
-    factory = Factory(workspace, ClaudeAgents(getattr(args, "budget", 1.0)))
+    factory = Factory(workspace, ClaudeAgents(getattr(args, "budget", 1.0)), say)
     if args.command == "run":
         factory.setup(args.app)
         factory.run(args.issues)

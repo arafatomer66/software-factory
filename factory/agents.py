@@ -6,6 +6,7 @@ from pathlib import Path
 PROMPTS = Path(__file__).parent / "prompts"
 
 # The model router: a cheap model for sorting, a strong one for code and review.
+# Change any of these per app with "models" in factory.json.
 MODELS = {"triage": "haiku", "refine": "sonnet", "implement": "opus", "review": "opus", "qa": "sonnet"}
 
 
@@ -45,12 +46,14 @@ class ClaudeAgents:
 
     def __init__(self, budget_usd=1.0, timeout=900):
         self.budget_usd, self.timeout = budget_usd, timeout
+        self.last_cost = 0.0
 
-    def run(self, role, ticket_id, context, cwd):
+    def run(self, role, ticket_id, context, cwd, model=None):
+        self.last_cost = 0.0
         tools = "Read,Grep,Glob" + (",Edit,Write" if role == "implement" else "")
         command = [
             "claude", "-p", "--restricted", "--strict-mcp-config", "--no-session-persistence",
-            "--model", MODELS[role], "--tools", tools,
+            "--model", model or MODELS[role], "--tools", tools,
             "--permission-mode", "acceptEdits" if role == "implement" else "dontAsk",
             "--max-budget-usd", str(self.budget_usd),
             "--output-format", "json", "--json-schema", json.dumps(SCHEMAS[role]),
@@ -61,6 +64,7 @@ class ClaudeAgents:
             answer = json.loads(done.stdout)
         except (OSError, subprocess.TimeoutExpired, json.JSONDecodeError) as error:
             raise AgentError(f"{role} agent gave no usable answer: {error}")
+        self.last_cost = answer.get("total_cost_usd") or 0.0
         if answer.get("is_error") or not isinstance(answer.get("structured_output"), dict):
             raise AgentError(f"{role} agent failed: {answer.get('result') or answer.get('subtype')}")
         return answer["structured_output"]
@@ -70,9 +74,9 @@ class ReplayAgents:
     """Plays back recorded answers. The checks, git and merging around them are real."""
 
     def __init__(self, script):
-        self.script, self.calls = script, {}
+        self.script, self.calls, self.last_cost = script, {}, 0.0
 
-    def run(self, role, ticket_id, context, cwd):
+    def run(self, role, ticket_id, context, cwd, model=None):
         takes = self.script[ticket_id].get(role)
         if takes is None:
             raise AgentError(f"no recorded {role} answer for {ticket_id}")

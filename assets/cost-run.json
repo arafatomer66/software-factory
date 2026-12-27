@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-27",
+  "reports": 6,
+  "cost_usd": {
+    "mixed": {
+      "triage": 0.0049,
+      "refine": 0.1529,
+      "implement": 0.2625,
+      "review": 0.2452,
+      "qa": 0.0159
+    },
+    "opus": {
+      "triage": 0.1852,
+      "refine": 0.3063,
+      "implement": 0.2661,
+      "review": 0.2358,
+      "qa": 0.0683
+    }
+  }
+}

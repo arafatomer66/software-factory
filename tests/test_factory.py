@@ -1,11 +1,14 @@
+import io
 import json
 import shutil
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 
 from demo.replay import SCRIPT
 from factory import gates
+from factory.__main__ import init
 from factory.agents import ReplayAgents, build_prompt
 from factory.pipeline import Factory, Stopped, git
 
@@ -110,6 +113,41 @@ class Line(Base):
         factory.run(self.only("001"))
         self.assertEqual(factory.tickets["T-001"]["status"], "released")
         self.assertIn("cents / 100}", (app / "shop/ui.py").read_text())
+
+    def test_files_made_by_setup_are_not_blamed_on_the_agent(self):
+        app = self.folder / "app"
+        shutil.copytree(ROOT / "demo/app", app, ignore=shutil.ignore_patterns("__pycache__"))
+        config = {**CONFIG, "commands": {**CONFIG["commands"], "setup": ["touch", "tests/made_by_setup.lock"]}}
+        (app / "factory.json").write_text(json.dumps(config))
+        factory = Factory(self.folder / "work", ReplayAgents(SCRIPT), say=lambda text: None)
+        factory.setup(app)
+        factory.run(self.only("001"))
+        self.assertEqual(factory.tickets["T-001"]["status"], "released")
+
+    def test_costs_add_up_and_models_come_from_the_config(self):
+        factory, models = self.factory(), []
+
+        class Paid(ReplayAgents):
+            def run(self, role, ticket_id, context, cwd, model=None):
+                models.append((role, model))
+                self.last_cost = 0.5
+                return super().run(role, ticket_id, context, cwd, model)
+
+        factory.agents = Paid(SCRIPT)
+        factory.run(self.only("001"))
+        self.assertIn(("triage", "haiku"), models)
+        self.assertEqual(factory.tickets["T-001"]["cost"]["implement"], 1.0)
+        self.assertIn("Agent cost: $3.00 for 1 reports, $3.00 each", factory.report())
+
+    def test_init_adds_starter_files_and_never_replaces_yours(self):
+        app = self.folder / "mine"
+        (app / "src").mkdir(parents=True)
+        (app / "CLAUDE.md").write_text("mine")
+        with redirect_stdout(io.StringIO()):
+            init(app)
+        config = json.loads((app / "factory.json").read_text())
+        self.assertEqual((config["source_dir"], config["auto_merge"]), ("src", []))
+        self.assertEqual((app / "CLAUDE.md").read_text(), "mine")
 
 
 class Gates(Base):

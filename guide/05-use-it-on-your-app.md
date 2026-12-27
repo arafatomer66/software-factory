@@ -2,22 +2,33 @@
 
 ## Set it up
 
-1. Copy [`templates/CLAUDE.md`](../templates/CLAUDE.md) into your app and fill it in.
-2. Copy [`demo/app/factory.json`](../demo/app/factory.json) and change it for your project:
-   - `source_dir`: where your code lives
-   - `commands`: how to run your tests, your rules and a preview
-   - `blast_radius`: which files are safe and which are not. The first match wins.
-   - `auto_merge`: set it to `[]` to start, so nothing ships without you
-3. Put each report in a folder as `001.json`, with a `source` and a `text`.
-4. Run it:
+The five steps are in the [README](../README.md#set-up-your-own). These are the settings in `factory.json`:
 
-```bash
-python3 -m factory --workspace .factory/myapp run --app ~/code/myapp --issues ~/code/myapp-issues
-```
+| Setting | What it does |
+|---|---|
+| `source_dir` | Where your code lives. The Python checks look here |
+| `blast_radius` | File patterns and their risk. The first match wins |
+| `default_radius` | Risk for every file you didn't list. Keep it `high` |
+| `auto_merge` | Risk levels that ship without you. Start with `[]` |
+| `protected` | Files agents may not change |
+| `max_attempts` | Tries before a person takes over |
+| `max_complexity` | How tangled one function may get |
+| `models` | Which model does which job |
+| `regression_test` | Where the new test for each ticket goes |
 
-The built in complexity, duplicate and dead code checks only read Python, and the new test must be a Python file. For another language you'd change `gates.py` to call your own tools.
+And under `commands`, where only `tests` and `regression` are required:
 
-Dead code is matched by name, so frameworks that call your functions for you (routes, for example) will look unused. Adjust that check first.
+| Command | When it runs |
+|---|---|
+| `setup` | Every time a new copy of the code is made, for example `npm install` |
+| `lint` | On every attempt |
+| `tests` | On every attempt, and on staging |
+| `regression` | On the new test, against old and new code. Use `{file}` or `{module}` for its name |
+| `smoke` | On staging |
+| `rules` | On high risk changes |
+| `preview` | Before and after, and for the QA agent to look at |
+
+The complexity, duplicate and dead code checks only read Python. Dead code is matched by name, so functions a framework calls for you (routes, for example) will look unused. Set `source_dir` to a folder without those, or change `static_problems` in `gates.py`.
 
 ## Stay safe
 

@@ -1,0 +1,41 @@
+{
+  "source_dir": "src",
+  "max_complexity": 8,
+  "max_attempts": 3,
+  "regression_test": "tests/{ticket}.test.js",
+  "protected": [
+    "tests/*",
+    "factory.json",
+    "CLAUDE.md",
+    ".gitignore",
+    ".github/*",
+    "package*.json"
+  ],
+  "blast_radius": [],
+  "default_radius": "high",
+  "auto_merge": [],
+  "models": {
+    "triage": "haiku",
+    "refine": "sonnet",
+    "implement": "opus",
+    "review": "opus",
+    "qa": "sonnet"
+  },
+  "commands": {
+    "setup": [
+      "npm",
+      "install",
+      "--no-audit",
+      "--no-fund"
+    ],
+    "tests": [
+      "npm",
+      "test"
+    ],
+    "regression": [
+      "node",
+      "--test",
+      "{file}"
+    ]
+  }
+}

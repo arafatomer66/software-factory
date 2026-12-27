@@ -59,7 +59,7 @@ def fingerprint(function):
 
 
 def static_problems(root, config):
-    """Syntax, complexity, duplicate functions and dead functions in the source folder."""
+    """Syntax, complexity, duplicate and dead functions. Python only, other files are skipped."""
     problems, functions, used = [], [], Counter()
     for file in sorted((Path(root) / config["source_dir"]).rglob("*.py")):
         name = file.relative_to(root).as_posix()
@@ -94,6 +94,9 @@ def check_branch(tree, main, paths, regression, config):
     if touched:
         return [f"protected file changed, undo it: {p}" for p in touched]
     problems = static_problems(tree, config)
+    if "lint" in commands:
+        clean, output = run_command(commands["lint"], tree)
+        problems += [] if clean else [f"lint failed:\n{output}"]
     passed, output = run_command(commands["tests"], tree)
     if not passed:
         problems.append(f"tests failed:\n{output}")
@@ -105,14 +108,15 @@ def proof_problems(tree, main, regression, command):
     test = Path(tree) / regression
     if not test.exists():
         return [f"missing {regression}, a test that shows the bug"]
-    module = regression[:-3].replace("/", ".")
-    passed, output = run_command(command, tree, module=module)
+    names = {"file": regression, "module": regression.rsplit(".", 1)[0].replace("/", ".")}
+    passed, output = run_command(command, tree, **names)
     if not passed:
         return [f"{regression} fails on your fix:\n{output}"]
     copy_on_main = Path(main) / regression
+    copy_on_main.parent.mkdir(parents=True, exist_ok=True)
     copy_on_main.write_text(test.read_text())
     try:
-        passed_before, _ = run_command(command, main, module=module)
+        passed_before, _ = run_command(command, main, **names)
     finally:
         copy_on_main.unlink()
     return [f"{regression} also passes on the old code, so it doesn't prove the bug"] if passed_before else []
