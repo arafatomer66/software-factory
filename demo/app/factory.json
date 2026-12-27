@@ -1,0 +1,21 @@
+{
+  "source_dir": "shop",
+  "max_complexity": 8,
+  "max_attempts": 3,
+  "protected": ["tests/*", "rules/*", "factory.json", "CLAUDE.md", ".gitignore"],
+  "blast_radius": [
+    ["shop/ui.py", "low"],
+    ["shop/pricing.py", "medium"],
+    ["shop/orders.py", "high"],
+    ["shop/db.py", "high"]
+  ],
+  "default_radius": "high",
+  "auto_merge": ["low"],
+  "commands": {
+    "tests": ["{python}", "-m", "unittest", "discover", "-s", "tests", "-t", "."],
+    "smoke": ["{python}", "-m", "unittest", "tests.test_smoke"],
+    "rules": ["{python}", "-m", "rules.check_payments"],
+    "regression": ["{python}", "-m", "unittest", "{module}"],
+    "preview": ["{python}", "-m", "shop.app"]
+  }
+}
