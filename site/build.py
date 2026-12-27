@@ -25,20 +25,27 @@ SITE, OUT = ROOT / "site", ROOT / "docs"
 REPO = "https://github.com/arafatomer66/software-factory"
 URL = "https://arafatomer66.github.io/software-factory/"
 STATIONS = [("Triage", "agent"), ("Ticket", "agent"), ("Code", "agent"), ("Checks", "check"),
-            ("Review", "agent"), ("You", "human"), ("Staging", "place"), ("Released", "place")]
-AT = {"triage": "Triage", "refine": "Ticket", "quality": "Checks", "escalate": "You", "review": "Review",
+            ("Review", "agent"), ("Engineer", "human"), ("Staging", "place"), ("Released", "place")]
+AT = {"triage": "Triage", "refine": "Ticket", "quality": "Checks", "escalate": "Engineer", "review": "Review",
       "rules": "Checks", "staging": "Staging", "qa": "Staging", "release": "Released"}
 REPORTS = {  # button and ending, in the order shown
     "T-005": ("I got charged twice", "Fixed, checked against the payment rule, and released once a person said yes."),
     "T-006": ("Tax is a cent off", "Three bad attempts, three different checks caught them. Now it's a person's job."),
     "T-001": ("The price shows $5.5", "Low risk, so it shipped by itself after one correction."),
-    "T-004": ("A coupon made the total negative", "Fixed and tested. It touches prices, so it waits for you."),
+    "T-004": ("A coupon made the total negative", "Fixed and tested. It touches prices, so it waits for an engineer."),
     "T-002": ("Prices miss the last zero", "Already known. No expensive agent was used."),
     "T-003": ("I'd like a blue button", "Not a bug. Dropped in one cheap step."),
 }
-ABOUT = ["What changes when you build the factory and not the product", "Every station, and where it is in the code",
-         "Why you can sleep without reading every line", "Limits, the kill switch, and learning from failures",
-         "Every setting, and what to watch for"]
+ABOUT = ["What changes, and what it won't do", "Eight questions, and what to fix first", "The four jobs, and what to tell the team",
+         "Every station, and the tools you already have for it", "What lets you sleep without reading every line",
+         "What agents may touch, and answers for your security team", "Eight steps, with files to copy",
+         "Phases, gates, and when to stop", "What you'll pay, and if it pays back", "Six numbers that matter",
+         "Limits, and a weekly habit", "A small one to run and show people"]
+DOCUMENTS = [("readiness-check.md", "Readiness check"), ("pilot-plan.md", "Pilot plan"), ("risk-policy.md", "Risk policy"),
+             ("business-case.md", "Business case"), ("scorecard.md", "Monthly scorecard"), ("stuck-agent-review.md", "Stuck agent review")]
+WORKFLOWS = [("examples/github/factory-checks.yml", "Checks, no AI"), ("examples/github/CODEOWNERS", "Who approves what"),
+             ("examples/github/factory-fix.yml", "Fix from a label"), ("examples/github/factory-review.yml", "AI review"),
+             ("examples/github/factory-triage.yml", "Triage, read only"), ("templates/CLAUDE.md", "Rules for agents")]
 
 
 def demo_runs():
@@ -53,7 +60,7 @@ def demo_runs():
         steps = []
         for entry in factory.tickets[ticket_id]["log"]:
             stage, text = entry.splitlines()[0].split(": ", 1)
-            at = "You" if "engineer" in text else AT[stage]
+            at = "Engineer" if "engineer" in text else AT[stage]
             if stage == "quality" and "attempt 1 " in text:
                 steps.append({"stage": "implement", "at": "Code", "text": "writes a fix and a test", "bad": False})
             steps.append({"stage": stage, "at": at, "text": text, "bad": "failed" in text or stage == "escalate"})
@@ -65,8 +72,8 @@ def page(title, about, body, up="", current="", script=""):
     def link(target, name):
         mark = ' aria-current="page"' if name == current else ""
         return f'<a href="{up}{target}"{mark}>{name}</a>'
-    nav = "".join((link("index.html#how", "How it works"), link("index.html#setup", "Set up"),
-                   link("index.html#cost", "Cost"), link("guide/01-the-idea.html", "Guide")))
+    nav = "".join((link("index.html#ready", "Ready?"), link("index.html#plan", "90 days"),
+                   link("index.html#cost", "Cost"), link("index.html#templates", "Templates"), link("guide/01-the-idea.html", "Guide")))
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -90,19 +97,24 @@ def page(title, about, body, up="", current="", script=""):
 """
 
 
+def files(items):
+    return "".join(f'<li><a href="{REPO}/blob/main/{path}">{name}</a> <code>{Path(path).name}</code></li>' for path, name in items)
+
+
 def home(guides):
     run = json.loads((ROOT / "assets/cost-run.json").read_text())
     mixed, opus = (sum(run["cost_usd"][k].values()) for k in ("mixed", "opus"))
     body = (SITE / "home.html").read_text().format(
-        repo=REPO, mixed=f"{mixed:.2f}", opus=f"{opus:.2f}", ratio=round(opus / mixed, 3), each=f"{mixed / run['reports']:.2f}",
+        mixed=f"{mixed:.2f}", opus=f"{opus:.2f}", saving=f"{1 - mixed / opus:.0%}",
+        documents=files([(f"templates/{f}", name) for f, name in DOCUMENTS]), workflows=files(WORKFLOWS),
         buttons="".join(f'<button type="button" aria-pressed="false">{html.escape(name)}</button>' for name, _ in REPORTS.values()),
         stations="".join(f'<li class="{kind}" data-at="{name}">{name}</li>' for name, kind in STATIONS),
         pages="".join(f'<li><a href="guide/{f.stem}.html"><b>{html.escape(t)}</b><span>{about}</span><span>Read</span></a></li>'
                       for (f, t), about in zip(guides, ABOUT)))
     data = json.dumps(demo_runs()).replace("<", "\\u003c")
     script = f'<script id="runs" type="application/json">{data}</script>\n<script src="app.js"></script>\n'
-    return page("Software Factory: bug report in, tested fix out",
-                "How to set up a factory of AI agents that fixes bugs, with strict checks and a low bill.", body, script=script)
+    return page("How to set up a software factory in your company",
+                "Who you need, how to keep it safe, what it costs, and a 90 day plan with files to copy.", body, script=script)
 
 
 def fix_link(match, source):
@@ -114,7 +126,7 @@ def fix_link(match, source):
     if not target.exists():
         raise SystemExit(f"Broken link in {source.name}: {link}")
     if target == ROOT / "README.md":
-        return 'href="../index.html#setup"'
+        return 'href="../index.html"'
     if target.parent == source.parent:
         return f'href="{target.stem}.html{"#" + anchor if anchor else ""}"'
     return f'href="{REPO}/blob/main/{target.relative_to(ROOT).as_posix()}"'
@@ -134,6 +146,7 @@ def main():
     for (file, title), about in zip(guides, ABOUT):
         body = markdown.markdown(file.read_text(), extensions=["tables", "fenced_code", "toc", "sane_lists"])
         body = re.sub(r'href="([^"]*)"', lambda m: fix_link(m, file), body)
+        body = body.replace("[ ] ", "")
         body = body.replace("<table>", '<div class="table"><table>').replace("</table>", "</table></div>")
         side = "".join(f'<a href="{f.stem}.html"{" aria-current=page" if f == file else ""}>{html.escape(t)}</a>' for f, t in guides)
         (OUT / "guide" / f"{file.stem}.html").write_text(page(

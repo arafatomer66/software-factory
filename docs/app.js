@@ -44,13 +44,42 @@ function play(index) {
 buttons.forEach((button, i) => button.addEventListener("click", () => play(i)));
 requestAnimationFrame(() => play(0));
 
-// The calculator.
-const [reports, each] = document.querySelectorAll(".calc input");
-const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
-function count() {
-  const total = Math.max(0, reports.value * each.value);
-  document.getElementById("month").textContent = money.format(total);
-  document.getElementById("opus").textContent = money.format(total * document.querySelector(".calc").dataset.ratio);
+// The readiness check.
+const ticks = [...document.querySelectorAll(".ticks input")];
+const verdicts = {
+  base: ["Fix the basics first", "Start with the ones you left empty near the top. They're worth doing even if you never use an agent."],
+  owner: ["Find the owner first", "A factory nobody owns turns into a pile of half good pull requests. Free up the right person, then start."],
+  volume: ["You may not need a whole line", "With few small fixes, giving developers a coding agent is probably enough for now."],
+  place: ["Almost there", "Pick one place for all bugs and move everything there. Then start."],
+};
+function judge() {
+  const missing = Object.keys(verdicts).find((fix) => ticks.some((t) => t.dataset.fix === fix && !t.checked));
+  const none = ticks.every((t) => !t.checked);
+  const [title, words] = none ? ["Tick what's true", "Your answer shows up here."]
+    : verdicts[missing] || ["You're ready", "Choose the product, name the owner, and start week one."];
+  document.querySelector(".verdict b").textContent = title;
+  document.querySelector(".verdict p").textContent = words;
 }
-[reports, each].forEach((input) => input.addEventListener("input", count));
+ticks.forEach((t) => t.addEventListener("change", judge));
+judge();
+
+// The calculator. Same formula as guide/09-cost-and-budget.md.
+const form = document.querySelector(".calc");
+const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+const show = (id, value) => { document.getElementById(id).textContent = value; };
+function count() {
+  const v = Object.fromEntries([...new FormData(form)].map(([name, value]) => [name, Number(value)]));
+  const hours = v.fixes * (v.hand - v.review);
+  const agents = v.reports * v.agent;
+  const owner = v.owner * v.rate;
+  const net = hours * v.rate - agents - owner;
+  show("net", money.format(Math.abs(net)));
+  show("netlabel", net >= 0 ? "ahead each month" : "behind each month");
+  show("hours", Math.round(hours));
+  show("worth", money.format(hours * v.rate));
+  show("agents", money.format(agents));
+  show("ownercost", money.format(owner));
+}
+form.addEventListener("input", count);
+form.addEventListener("submit", (event) => event.preventDefault());
 count();

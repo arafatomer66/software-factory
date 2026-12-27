@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When agents get stuck | Software Factory</title>
+<meta name="description" content="Limits, and a weekly habit">
+<meta property="og:title" content="When agents get stuck | Software Factory">
+<meta property="og:description" content="Limits, and a weekly habit">
+<meta property="og:image" content="https://arafatomer66.github.io/software-factory/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top"><nav class="wrap" aria-label="Main"><a class="brand" href="../index.html">Software Factory</a><a href="../index.html#ready">Ready?</a><a href="../index.html#plan">90 days</a><a href="../index.html#cost">Cost</a><a href="../index.html#templates">Templates</a><a href="../guide/01-the-idea.html" aria-current="page">Guide</a><a href="https://github.com/arafatomer66/software-factory">GitHub</a></nav></header>
+<main><div class="wrap doc"><nav class="side" aria-label="Guide"><a href="01-the-idea.html">1. The idea</a><a href="02-are-you-ready.html">2. Is your company ready?</a><a href="03-people.html">3. People</a><a href="04-the-line.html">4. The line</a><a href="05-the-checks.html">5. The checks</a><a href="06-risk-and-safety.html">6. Risk and safety</a><a href="07-set-it-up-on-github.html">7. Set it up on GitHub</a><a href="08-rollout-90-days.html">8. The 90 day plan</a><a href="09-cost-and-budget.html">9. Cost and budget</a><a href="10-measure-it.html">10. Measure it</a><a href="11-when-agents-get-stuck.html" aria-current=page>11. When agents get stuck</a><a href="12-the-working-model.html">12. The working model</a></nav><article><h1 id="11-when-agents-get-stuck">11. When agents get stuck</h1>
+<p>It happens with every model. The agent fixes one thing, breaks another, goes back, and burns your budget in a circle. You need hard limits.</p>
+<ul>
+<li><strong>Attempts.</strong> Three failed tries, then it goes to a person. The team in the video also stops at 100 agent turns.</li>
+<li><strong>Money.</strong> A spending limit for each run and for each month.</li>
+<li><strong>Time.</strong> A timeout on every job.</li>
+<li><strong>Kill switch.</strong> One setting that stops new work.</li>
+</ul>
+<h2 id="how-they-get-stuck">How they get stuck</h2>
+<p>You'll see the same few patterns:</p>
+<ol>
+<li>A test that passes whether or not the bug is fixed.</li>
+<li>A new helper that copies something you already have.</li>
+<li>An old test changed to make the problem go away.</li>
+<li>Two fixes that keep undoing each other.</li>
+</ol>
+<p>The first three are caught by checks in the <a href="12-the-working-model.html">working model</a>, and you can watch it happen in the demo. The fourth is why you need the limits.</p>
+<h2 id="what-the-factory-owner-does-next">What the factory owner does next</h2>
+<p>Don't just fix the bug. Ask why the agent couldn't:</p>
+<ul>
+<li>Was something missing from <code>CLAUDE.md</code>?</li>
+<li>Was the ticket vague, or really two tickets?</li>
+<li>Is that part of the code too tangled for anybody?</li>
+<li>Could a check have said it sooner, or more clearly?</li>
+</ul>
+<p>Then change one thing in the factory. The <a href="https://github.com/arafatomer66/software-factory/blob/main/templates/stuck-agent-review.md">stuck agent review</a> takes ten minutes.</p>
+<h2 id="make-it-a-weekly-habit">Make it a weekly habit</h2>
+<p>Thirty minutes, same time every week, with the factory owner and one reviewer:</p>
+<ol>
+<li>Look at every stuck ticket and every fix that was undone.</li>
+<li>Pick the one cause that came up most.</li>
+<li>Change one thing: a rule, a check, or the code itself.</li>
+<li>Next week, see if it worked.</li>
+</ol>
+<p>If the same file keeps coming up, stop patching it. That's usually a design problem, and it's the kind of work your engineers now have time for.</p>
+<p>Next: <a href="12-the-working-model.html">The working model</a></p></article></div></main>
+<footer><div class="wrap">The idea comes from <a href="https://www.youtube.com/watch?v=WOhJflEz3mY">software factory explained by a Senior Engineer</a> by theSeniorDev. This project isn't connected to them. <a href="https://github.com/arafatomer66/software-factory/blob/main/LICENSE">MIT license</a>.</div></footer>
+</body>
+</html>

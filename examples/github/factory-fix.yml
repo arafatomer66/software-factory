@@ -1,0 +1,39 @@
+# Builds a fix when somebody adds the label "factory:go" to an issue.
+# The agent pushes a branch and leaves a link. A person opens the pull request.
+name: Factory fix
+on:
+  issues:
+    types: [labeled]
+
+concurrency: factory-fix-${{ github.event.issue.number }}
+
+jobs:
+  fix:
+    if: vars.FACTORY_ON == 'true' && github.event.label.name == 'factory:go'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+      # Change these to whatever your app needs.
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm ci
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          label_trigger: "factory:go"
+          branch_prefix: "factory/"
+          claude_args: >-
+            --model opus
+            --max-turns 100
+            --allowedTools "Bash(npm test),Bash(npm run lint)"
+            --append-system-prompt "Follow CLAUDE.md. Fix the cause with the smallest change that's right.
+            Add one new test file under tests/ that fails on the old code and passes on yours.
+            Never edit an existing test, CLAUDE.md or anything in .github.
+            If the tests still fail after three tries, stop and say what you tried."

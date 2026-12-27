@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>People | Software Factory</title>
+<meta name="description" content="The four jobs, and what to tell the team">
+<meta property="og:title" content="People | Software Factory">
+<meta property="og:description" content="The four jobs, and what to tell the team">
+<meta property="og:image" content="https://arafatomer66.github.io/software-factory/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top"><nav class="wrap" aria-label="Main"><a class="brand" href="../index.html">Software Factory</a><a href="../index.html#ready">Ready?</a><a href="../index.html#plan">90 days</a><a href="../index.html#cost">Cost</a><a href="../index.html#templates">Templates</a><a href="../guide/01-the-idea.html" aria-current="page">Guide</a><a href="https://github.com/arafatomer66/software-factory">GitHub</a></nav></header>
+<main><div class="wrap doc"><nav class="side" aria-label="Guide"><a href="01-the-idea.html">1. The idea</a><a href="02-are-you-ready.html">2. Is your company ready?</a><a href="03-people.html" aria-current=page>3. People</a><a href="04-the-line.html">4. The line</a><a href="05-the-checks.html">5. The checks</a><a href="06-risk-and-safety.html">6. Risk and safety</a><a href="07-set-it-up-on-github.html">7. Set it up on GitHub</a><a href="08-rollout-90-days.html">8. The 90 day plan</a><a href="09-cost-and-budget.html">9. Cost and budget</a><a href="10-measure-it.html">10. Measure it</a><a href="11-when-agents-get-stuck.html">11. When agents get stuck</a><a href="12-the-working-model.html">12. The working model</a></nav><article><h1 id="3-people">3. People</h1>
+<p>Tools take days to set up. Getting people to trust the line takes the rest of the 90 days.</p>
+<h2 id="four-jobs">Four jobs</h2>
+<p>In a small company one person can hold two or three of these.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Job</th>
+<th>Who</th>
+<th>What they do</th>
+<th>Time in the pilot</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sponsor</strong></td>
+<td>CTO or head of engineering</td>
+<td>Picks the goal, protects the time, decides go or stop</td>
+<td>1 hour a week</td>
+</tr>
+<tr>
+<td><strong>Factory owner</strong></td>
+<td>A senior engineer who likes tooling</td>
+<td>Owns the rules, the checks and every stuck ticket</td>
+<td>Half their week</td>
+</tr>
+<tr>
+<td><strong>Reviewers</strong></td>
+<td>Engineers on the pilot team</td>
+<td>Read and merge agent work, flag repeat mistakes</td>
+<td>A few hours a week</td>
+</tr>
+<tr>
+<td><strong>Security contact</strong></td>
+<td>Whoever says yes to new tools</td>
+<td>Agrees what agents may see and touch</td>
+<td>A few hours at the start</td>
+</tr>
+</tbody>
+</table></div>
+<p>The times are my estimates. Write down your own in week two.</p>
+<p>The factory owner decides whether this works. Pick someone who writes good tests and asks why a mistake happened, and take other work off them.</p>
+<h2 id="what-changes-by-company-size">What changes by company size</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Size</th>
+<th>A sensible setup</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Up to 10 engineers</td>
+<td>One owner, one repo, GitHub labels as the board. Skip the custom tools</td>
+</tr>
+<tr>
+<td>10 to 50</td>
+<td>One owner plus one reviewer per team. Share <code>CLAUDE.md</code> and workflows across repos</td>
+</tr>
+<tr>
+<td>50 and up</td>
+<td>A small platform team owns the line. Product teams own their rules and their risk map</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="what-to-tell-the-team">What to tell the team</h2>
+<p>Say it early and say it plainly:</p>
+<ul>
+<li>What agents will do, and what they'll never do.</li>
+<li>That a person is still responsible for everything that ships.</li>
+<li>What this means for jobs. If you don't know yet, say that. People will guess, and they'll guess worse.</li>
+<li>That nobody gets measured on how many agent pull requests they merge.</li>
+</ul>
+<h2 id="problems-youll-probably-see">Problems you'll probably see</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>You hear</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"I could've fixed that faster myself"</td>
+<td>True for one bug. Show the month, not the ticket</td>
+</tr>
+<tr>
+<td>"I'm just a reviewer now"</td>
+<td>Cap the review queue. Give people the design work the line frees up</td>
+</tr>
+<tr>
+<td>"It's all rubbish"</td>
+<td>Ask for the three worst examples and fix the cause that week</td>
+</tr>
+<tr>
+<td>Pull requests get merged without reading</td>
+<td>Send fewer, make them smaller, and keep a person's name on each one</td>
+</tr>
+</tbody>
+</table></div>
+<p>Junior developers need extra thought. Small bugs are how people learn a codebase, so keep some for them, and let them review agent work alongside a senior.</p>
+<p>Next: <a href="04-the-line.html">The line</a></p></article></div></main>
+<footer><div class="wrap">The idea comes from <a href="https://www.youtube.com/watch?v=WOhJflEz3mY">software factory explained by a Senior Engineer</a> by theSeniorDev. This project isn't connected to them. <a href="https://github.com/arafatomer66/software-factory/blob/main/LICENSE">MIT license</a>.</div></footer>
+</body>
+</html>

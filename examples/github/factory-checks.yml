@@ -1,0 +1,75 @@
+# Runs on every pull request. No AI in this file. Make all three jobs required on main.
+name: Factory checks
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+
+  protected-files:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Agents may add tests, but never change old ones or the rules
+        if: startsWith(github.head_ref, 'factory/')
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          changed=$(git diff --no-renames --name-only --diff-filter=a "$BASE...$HEAD" -- tests/
+                    git diff --no-renames --name-only "$BASE...$HEAD" -- CLAUDE.md .github/ .claude/)
+          if [ -n "$changed" ]; then
+            echo "Protected files changed:"
+            echo "$changed"
+            exit 1
+          fi
+
+  proof-of-fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: The new test must pass on the new code and fail on the old code
+        if: startsWith(github.head_ref, 'factory/')
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+          TEST: node --test # your command for running single test files
+        run: |
+          mapfile -t new < <(git diff --no-renames --name-only --diff-filter=A "$BASE...$HEAD" -- tests/)
+          if [ ${#new[@]} -eq 0 ]; then
+            echo "This fix has no new test"
+            exit 1
+          fi
+          git checkout -q "$HEAD"
+          npm ci
+          $TEST "${new[@]}"
+          git checkout -q "$(git merge-base "$BASE" "$HEAD")"
+          git checkout -q "$HEAD" -- "${new[@]}"
+          npm ci
+          if $TEST "${new[@]}"; then
+            echo "The new test also passes on the old code, so it doesn't prove the bug"
+            exit 1
+          fi
+          echo "Good. It fails on the old code and passes on the new code"

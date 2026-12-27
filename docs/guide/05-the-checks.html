@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The checks | Software Factory</title>
+<meta name="description" content="What lets you sleep without reading every line">
+<meta property="og:title" content="The checks | Software Factory">
+<meta property="og:description" content="What lets you sleep without reading every line">
+<meta property="og:image" content="https://arafatomer66.github.io/software-factory/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top"><nav class="wrap" aria-label="Main"><a class="brand" href="../index.html">Software Factory</a><a href="../index.html#ready">Ready?</a><a href="../index.html#plan">90 days</a><a href="../index.html#cost">Cost</a><a href="../index.html#templates">Templates</a><a href="../guide/01-the-idea.html" aria-current="page">Guide</a><a href="https://github.com/arafatomer66/software-factory">GitHub</a></nav></header>
+<main><div class="wrap doc"><nav class="side" aria-label="Guide"><a href="01-the-idea.html">1. The idea</a><a href="02-are-you-ready.html">2. Is your company ready?</a><a href="03-people.html">3. People</a><a href="04-the-line.html">4. The line</a><a href="05-the-checks.html" aria-current=page>5. The checks</a><a href="06-risk-and-safety.html">6. Risk and safety</a><a href="07-set-it-up-on-github.html">7. Set it up on GitHub</a><a href="08-rollout-90-days.html">8. The 90 day plan</a><a href="09-cost-and-budget.html">9. Cost and budget</a><a href="10-measure-it.html">10. Measure it</a><a href="11-when-agents-get-stuck.html">11. When agents get stuck</a><a href="12-the-working-model.html">12. The working model</a></nav><article><h1 id="5-the-checks">5. The checks</h1>
+<p>This is the most important part, and where most of your setup time should go. If the checks are weak, a faster factory only ships bugs faster.</p>
+<p>Use checks that give the same answer every time. An agent reviewing an agent helps, but it's a second opinion, not a gate.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>What it catches</th>
+<th>Tools to look at</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Protected files</td>
+<td>An agent editing old tests or the rules to get a pass</td>
+<td>Code owners, and the job in our <a href="https://github.com/arafatomer66/software-factory/blob/main/examples/github/factory-checks.yml">starter workflow</a></td>
+</tr>
+<tr>
+<td>Lint and types</td>
+<td>Simple mistakes</td>
+<td>ESLint and TypeScript, Ruff and mypy, PHPStan</td>
+</tr>
+<tr>
+<td>Complexity, duplicates, dead code</td>
+<td>Mess that slows down people and agents</td>
+<td>fallow for JavaScript and TypeScript, SonarQube for many languages</td>
+</tr>
+<tr>
+<td>End to end tests</td>
+<td>Broken features</td>
+<td>Playwright, Cypress</td>
+</tr>
+<tr>
+<td>Secrets and packages</td>
+<td>A leaked key, a risky new dependency</td>
+<td>Gitleaks, Dependabot, Semgrep</td>
+</tr>
+<tr>
+<td><strong>Proof of the fix</strong></td>
+<td>A test that proves nothing</td>
+<td>Run the new test on the old code</td>
+</tr>
+<tr>
+<td>Before and after</td>
+<td>A fix that changes something it shouldn't</td>
+<td>Screenshots on each pull request</td>
+</tr>
+<tr>
+<td>Rules proof</td>
+<td>A payment rule that breaks in a rare order of events</td>
+<td>TLA+, property tests</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="proof-of-the-fix">Proof of the fix</h2>
+<p>Agents love writing tests that pass no matter what. So the new test runs twice. It must <strong>fail on the old code</strong> and <strong>pass on the new code</strong>. If it passes on both, the change goes back.</p>
+<p>It isn't perfect. A test that fails on the old code for a silly reason, like a missing import, still counts. That's one of the things the reviewer looks for.</p>
+<h2 id="rules-proof">Rules proof</h2>
+<p>Some rules must never break, like "nobody pays twice within 5 seconds". A normal test tries one example. <a href="https://github.com/arafatomer66/software-factory/blob/main/demo/app/rules/check_payments.py">Our example</a> tries all 1,000 ways that two users can make three clicks with five different gaps.</p>
+<p>That's a real proof for those cases and nothing beyond them. TLA+ does the same kind of thing for a model of a much bigger system.</p>
+<h2 id="unit-tests-or-end-to-end-tests">Unit tests or end to end tests?</h2>
+<p>The video says end to end tests, because code changes so fast that small unit tests aren't worth the tokens. I'd say start with end to end tests for login, checkout and payment, then ask for one regression test with every bug fix.</p>
+<p>Keep a small critical set for every release and run the full set at night. Big test runs cost money.</p>
+<h2 id="order-to-add-them">Order to add them</h2>
+<ol>
+<li>Your current tests, required on every pull request.</li>
+<li>Lint and types.</li>
+<li>Protected files and code owners.</li>
+<li>End to end tests for the three flows you'd hate to break.</li>
+<li>Proof of the fix.</li>
+<li>Duplicates, dead code and complexity, for changed files only at first. An old codebase will fail everywhere otherwise.</li>
+</ol>
+<p>Next: <a href="06-risk-and-safety.html">Risk and safety</a></p></article></div></main>
+<footer><div class="wrap">The idea comes from <a href="https://www.youtube.com/watch?v=WOhJflEz3mY">software factory explained by a Senior Engineer</a> by theSeniorDev. This project isn't connected to them. <a href="https://github.com/arafatomer66/software-factory/blob/main/LICENSE">MIT license</a>.</div></footer>
+</body>
+</html>

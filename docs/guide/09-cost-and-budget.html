@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cost and budget | Software Factory</title>
+<meta name="description" content="What you&#x27;ll pay, and if it pays back">
+<meta property="og:title" content="Cost and budget | Software Factory">
+<meta property="og:description" content="What you&#x27;ll pay, and if it pays back">
+<meta property="og:image" content="https://arafatomer66.github.io/software-factory/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top"><nav class="wrap" aria-label="Main"><a class="brand" href="../index.html">Software Factory</a><a href="../index.html#ready">Ready?</a><a href="../index.html#plan">90 days</a><a href="../index.html#cost">Cost</a><a href="../index.html#templates">Templates</a><a href="../guide/01-the-idea.html" aria-current="page">Guide</a><a href="https://github.com/arafatomer66/software-factory">GitHub</a></nav></header>
+<main><div class="wrap doc"><nav class="side" aria-label="Guide"><a href="01-the-idea.html">1. The idea</a><a href="02-are-you-ready.html">2. Is your company ready?</a><a href="03-people.html">3. People</a><a href="04-the-line.html">4. The line</a><a href="05-the-checks.html">5. The checks</a><a href="06-risk-and-safety.html">6. Risk and safety</a><a href="07-set-it-up-on-github.html">7. Set it up on GitHub</a><a href="08-rollout-90-days.html">8. The 90 day plan</a><a href="09-cost-and-budget.html" aria-current=page>9. Cost and budget</a><a href="10-measure-it.html">10. Measure it</a><a href="11-when-agents-get-stuck.html">11. When agents get stuck</a><a href="12-the-working-model.html">12. The working model</a></nav><article><h1 id="9-cost-and-budget">9. Cost and budget</h1>
+<p>The tokens are usually the small part. The real cost is people: the owner's time, and the time to review.</p>
+<h2 id="what-you-pay-for">What you pay for</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Cost</th>
+<th>How to estimate it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Factory owner</strong></td>
+<td>Half a senior salary in the pilot, less later</td>
+</tr>
+<tr>
+<td><strong>Review time</strong></td>
+<td>Pull requests a month × minutes each</td>
+</tr>
+<tr>
+<td><strong>Agents</strong></td>
+<td>Tickets × cost per ticket. Measure ten real ones</td>
+</tr>
+<tr>
+<td><strong>CI minutes</strong></td>
+<td>Your current CI bill, plus the extra pull requests</td>
+</tr>
+<tr>
+<td><strong>Setup</strong></td>
+<td>A few weeks of the owner's time, once</td>
+</tr>
+</tbody>
+</table></div>
+<p>For a feel of agent cost, two real numbers:</p>
+<ul>
+<li>Six bugs on the tiny demo shop in this repo cost <strong>$0.68</strong> in total. That's the floor. Real code is much bigger.</li>
+<li>For developers using Claude Code all day, Anthropic says companies <a href="https://code.claude.com/docs/en/costs">average about $13 per developer per active day</a>, or $150 to $250 a month.</li>
+</ul>
+<h2 id="does-it-pay-back">Does it pay back?</h2>
+<pre><code>Hours saved   = fixes merged × (hours by hand − hours to review)
+Money saved   = hours saved × hourly cost
+Monthly cost  = agents + CI + owner's hours × hourly cost
+Net           = money saved − monthly cost
+</code></pre>
+<p>An example with <strong>made up numbers</strong>: 100 reports a month, 50 end in a merged fix, 2.5 hours each by hand, 30 minutes to review, $40 an hour, $2 per report for agents and CI.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align: right;">Pilot (owner 80 h)</th>
+<th style="text-align: right;">Later (owner 30 h)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hours saved</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr>
+<td>Money saved</td>
+<td style="text-align: right;">$4,000</td>
+<td style="text-align: right;">$4,000</td>
+</tr>
+<tr>
+<td>Agents and CI</td>
+<td style="text-align: right;">$200</td>
+<td style="text-align: right;">$200</td>
+</tr>
+<tr>
+<td>Owner's time</td>
+<td style="text-align: right;">$3,200</td>
+<td style="text-align: right;">$1,200</td>
+</tr>
+<tr>
+<td><strong>Net a month</strong></td>
+<td style="text-align: right;"><strong>$600</strong></td>
+<td style="text-align: right;"><strong>$2,600</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Two things to see here. The pilot barely pays for itself, so don't promise savings in the first 90 days. And the agents cost less than a tenth of the owner's time in the pilot, so a better owner beats a cheaper model.</p>
+<p>Hours saved are only money if you use them for something. Say what the team will do with them.</p>
+<h2 id="cut-the-agent-bill">Cut the agent bill</h2>
+<p>I ran the same six demo bugs with two sets of models. The result was the same, and the mixed set cost 36% less.</p>
+<p><img alt="Mixed models cost $0.68 and Opus for everything cost $1.06 for the same six reports" src="../assets/cost.svg" /></p>
+<p>It's one run of each on a tiny app, so trust the direction and not the exact number.</p>
+<ol>
+<li><strong>Use a cheap model for sorting and a strong one for code.</strong> On 27 December 2026, Haiku 5.5 costs 40 times less per token than Opus 5.6. <a href="https://platform.claude.com/docs/en/about-claude/pricing">Current prices</a>.</li>
+<li><strong>Drop duplicates and non bugs first.</strong> They never reach the expensive steps.</li>
+<li><strong>Use plain code where you can.</strong> Priorities, risk levels and checks need no AI.</li>
+<li><strong>Write clear tickets.</strong> A vague one costs you three attempts.</li>
+<li><strong>Keep <code>CLAUDE.md</code> short.</strong> It's read on every run.</li>
+<li><strong>Set limits.</strong> Turns per run, minutes per job, dollars per month.</li>
+<li><strong>Run the critical tests on every change and the full set at night.</strong> The team in the video pays about $1.50 for each full run of 950 tests.</li>
+</ol>
+<p>Don't start by saving on the model that writes or reviews code. Bad fixes cost review time, and that's your most expensive resource.</p>
+<h2 id="subscription-or-api-key">Subscription or API key?</h2>
+<ul>
+<li><strong>For the line itself, use an API key</strong> owned by the company, in its own workspace with a spending limit. It keeps working when somebody leaves.</li>
+<li><strong>For developers at their desks,</strong> compare seats and API usage on the <a href="https://claude.com/pricing">pricing page</a>.</li>
+</ul>
+<p>Next: <a href="10-measure-it.html">Measure it</a></p></article></div></main>
+<footer><div class="wrap">The idea comes from <a href="https://www.youtube.com/watch?v=WOhJflEz3mY">software factory explained by a Senior Engineer</a> by theSeniorDev. This project isn't connected to them. <a href="https://github.com/arafatomer66/software-factory/blob/main/LICENSE">MIT license</a>.</div></footer>
+</body>
+</html>

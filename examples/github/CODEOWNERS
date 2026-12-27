@@ -1,0 +1,18 @@
+# Who has to approve what. The last match wins, so put the risky paths at the bottom.
+# Replace the team names with your own, then turn on "Require review from Code Owners".
+
+*                   @your-org/engineering
+
+# Medium risk
+/src/pricing/       @your-org/commerce
+
+# High risk
+/src/payments/      @your-org/payments-seniors
+/src/auth/          @your-org/security
+/migrations/        @your-org/platform
+
+# The factory's own rules
+/tests/             @your-org/factory-owners
+/CLAUDE.md          @your-org/factory-owners
+/.github/           @your-org/factory-owners
+/.claude/           @your-org/factory-owners

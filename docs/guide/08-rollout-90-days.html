@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 90 day plan | Software Factory</title>
+<meta name="description" content="Phases, gates, and when to stop">
+<meta property="og:title" content="The 90 day plan | Software Factory">
+<meta property="og:description" content="Phases, gates, and when to stop">
+<meta property="og:image" content="https://arafatomer66.github.io/software-factory/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top"><nav class="wrap" aria-label="Main"><a class="brand" href="../index.html">Software Factory</a><a href="../index.html#ready">Ready?</a><a href="../index.html#plan">90 days</a><a href="../index.html#cost">Cost</a><a href="../index.html#templates">Templates</a><a href="../guide/01-the-idea.html" aria-current="page">Guide</a><a href="https://github.com/arafatomer66/software-factory">GitHub</a></nav></header>
+<main><div class="wrap doc"><nav class="side" aria-label="Guide"><a href="01-the-idea.html">1. The idea</a><a href="02-are-you-ready.html">2. Is your company ready?</a><a href="03-people.html">3. People</a><a href="04-the-line.html">4. The line</a><a href="05-the-checks.html">5. The checks</a><a href="06-risk-and-safety.html">6. Risk and safety</a><a href="07-set-it-up-on-github.html">7. Set it up on GitHub</a><a href="08-rollout-90-days.html" aria-current=page>8. The 90 day plan</a><a href="09-cost-and-budget.html">9. Cost and budget</a><a href="10-measure-it.html">10. Measure it</a><a href="11-when-agents-get-stuck.html">11. When agents get stuck</a><a href="12-the-working-model.html">12. The working model</a></nav><article><h1 id="8-the-90-day-plan">8. The 90 day plan</h1>
+<p>One product, one team, one owner. Every phase ends with a gate. If you don't pass it, stay where you are. A slow start costs you little, and a fast one can cost you the team's trust.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Weeks</th>
+<th>Agents do</th>
+<th>People do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Get ready</strong></td>
+<td>1 to 3</td>
+<td>Nothing</td>
+<td>Baseline, rules, checks, risk policy</td>
+</tr>
+<tr>
+<td><strong>2. First fixes</strong></td>
+<td>4 to 7</td>
+<td>Fix small bugs you pick</td>
+<td>Choose, review and merge every one</td>
+</tr>
+<tr>
+<td><strong>3. Fill the line</strong></td>
+<td>8 to 11</td>
+<td>Also triage, tickets and first review</td>
+<td>Approve tickets, review by risk</td>
+</tr>
+<tr>
+<td><strong>4. Decide</strong></td>
+<td>12 to 13</td>
+<td>Keep running</td>
+<td>Compare with the baseline, then go or stop</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="phase-1-get-ready">Phase 1: Get ready</h2>
+<ul>
+<li>Do the <a href="02-are-you-ready.html">readiness check</a> and choose the product.</li>
+<li>Measure last month: how many small bugs, how long each took, how many came back. Without this you can't prove anything later.</li>
+<li>Write <code>CLAUDE.md</code> and the <a href="https://github.com/arafatomer66/software-factory/blob/main/templates/risk-policy.md">risk policy</a>.</li>
+<li>Put the checks on every pull request, for people too.</li>
+<li>Tell the team what's coming.</li>
+</ul>
+<p><strong>Gate:</strong> checks have been required on <code>main</code> for a week, and the kill switch works.</p>
+<h2 id="phase-2-first-fixes">Phase 2: First fixes</h2>
+<ul>
+<li>Start with bugs that have a clear right answer. Not payments, not login.</li>
+<li>Two or three a day at most, so people really read them.</li>
+<li>Hold the <a href="11-when-agents-get-stuck.html#make-it-a-weekly-habit">weekly 30 minutes</a> from the first week.</li>
+<li>Note why each rejected fix was rejected.</li>
+</ul>
+<p><strong>Gate:</strong> out of the last 20 fixes, at least 14 merged with small edits or none, and none had to be undone.</p>
+<h2 id="phase-3-fill-the-line">Phase 3: Fill the line</h2>
+<ul>
+<li>Add the AI reviewer, then triage.</li>
+<li>Take in reports from support and error tracking.</li>
+<li>Let the volume grow only as fast as reviewers can keep up.</li>
+<li>Bring in a second reviewer from another team. They'll need to run this next.</li>
+</ul>
+<p><strong>Gate:</strong> triage agrees with a person 9 times out of 10, and pull requests get a review within a day.</p>
+<h2 id="phase-4-decide">Phase 4: Decide</h2>
+<ul>
+<li>Fill in the <a href="https://github.com/arafatomer66/software-factory/blob/main/templates/scorecard.md">scorecard</a> and the <a href="https://github.com/arafatomer66/software-factory/blob/main/templates/business-case.md">business case</a> with real numbers.</li>
+<li>Ask the team if they'd want to go back. Their answer matters as much as the money.</li>
+<li>Choose one: roll out to a second team, stay at this size, or stop.</li>
+</ul>
+<p>Stopping is a fine result. You keep the tests, the rules and the protected branch.</p>
+<h2 id="after-that">After that</h2>
+<ul>
+<li><strong>Second team:</strong> copy the workflows and the policy. Let them write their own <code>CLAUDE.md</code> and risk map.</li>
+<li><strong>Auto merge:</strong> only for low risk files, and only after 100 low risk fixes in a row where you'd have merged at least 99 as they were.</li>
+<li><strong>More teams:</strong> two at a time, so the factory owner can keep up.</li>
+</ul>
+<p>The gates and timings are my starting points, not industry numbers. Set your own before you begin and write them in the <a href="https://github.com/arafatomer66/software-factory/blob/main/templates/pilot-plan.md">pilot plan</a>, so nobody moves the line afterwards.</p>
+<p>Next: <a href="09-cost-and-budget.html">Cost and budget</a></p></article></div></main>
+<footer><div class="wrap">The idea comes from <a href="https://www.youtube.com/watch?v=WOhJflEz3mY">software factory explained by a Senior Engineer</a> by theSeniorDev. This project isn't connected to them. <a href="https://github.com/arafatomer66/software-factory/blob/main/LICENSE">MIT license</a>.</div></footer>
+</body>
+</html>

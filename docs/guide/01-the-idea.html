@@ -4,26 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The idea | Software Factory</title>
-<meta name="description" content="What changes when you build the factory and not the product">
+<meta name="description" content="What changes, and what it won&#x27;t do">
 <meta property="og:title" content="The idea | Software Factory">
-<meta property="og:description" content="What changes when you build the factory and not the product">
+<meta property="og:description" content="What changes, and what it won&#x27;t do">
 <meta property="og:image" content="https://arafatomer66.github.io/software-factory/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/icon.svg">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header class="top"><nav class="wrap" aria-label="Main"><a class="brand" href="../index.html">Software Factory</a><a href="../index.html#how">How it works</a><a href="../index.html#setup">Set up</a><a href="../index.html#cost">Cost</a><a href="../guide/01-the-idea.html" aria-current="page">Guide</a><a href="https://github.com/arafatomer66/software-factory">GitHub</a></nav></header>
-<main><div class="wrap doc"><nav class="side" aria-label="Guide"><a href="01-the-idea.html" aria-current=page>1. The idea</a><a href="02-the-line.html">2. The line</a><a href="03-the-checks.html">3. The checks</a><a href="04-when-agents-get-stuck.html">4. When agents get stuck</a><a href="05-use-it-on-your-app.html">5. Use it on your app</a></nav><article><h1 id="1-the-idea">1. The idea</h1>
-<p>Normally you get a bug, you fix it, you test it, you ship it. In a factory, agents do those steps and you build the line they work on.</p>
-<p>The one habit that changes everything: <strong>when the output is bad, fix the factory and not just the code.</strong></p>
-<p>Say an agent stores a list as a JSON string in your SQL database. You could fix that one column. Better, you add a rule to <code>CLAUDE.md</code>, or a check that fails the next time it happens. Now that mistake is gone for every future ticket.</p>
-<h2 id="what-agents-do-what-you-do">What agents do, what you do</h2>
+<header class="top"><nav class="wrap" aria-label="Main"><a class="brand" href="../index.html">Software Factory</a><a href="../index.html#ready">Ready?</a><a href="../index.html#plan">90 days</a><a href="../index.html#cost">Cost</a><a href="../index.html#templates">Templates</a><a href="../guide/01-the-idea.html" aria-current="page">Guide</a><a href="https://github.com/arafatomer66/software-factory">GitHub</a></nav></header>
+<main><div class="wrap doc"><nav class="side" aria-label="Guide"><a href="01-the-idea.html" aria-current=page>1. The idea</a><a href="02-are-you-ready.html">2. Is your company ready?</a><a href="03-people.html">3. People</a><a href="04-the-line.html">4. The line</a><a href="05-the-checks.html">5. The checks</a><a href="06-risk-and-safety.html">6. Risk and safety</a><a href="07-set-it-up-on-github.html">7. Set it up on GitHub</a><a href="08-rollout-90-days.html">8. The 90 day plan</a><a href="09-cost-and-budget.html">9. Cost and budget</a><a href="10-measure-it.html">10. Measure it</a><a href="11-when-agents-get-stuck.html">11. When agents get stuck</a><a href="12-the-working-model.html">12. The working model</a></nav><article><h1 id="1-the-idea">1. The idea</h1>
+<p>Most software teams handle a bug the same way. Someone reports it, someone else sorts it, a developer reproduces it, fixes it, tests it, waits for review and ships it. A software factory gives most of those steps to AI agents and puts strict checks between them.</p>
+<p>Your engineers stop writing every small fix. They build and look after the line that writes them.</p>
+<h2 id="the-one-habit-that-matters">The one habit that matters</h2>
+<p><strong>When the output is bad, fix the factory and not just the code.</strong></p>
+<p>Say an agent stores a list as a JSON string in your SQL database. You could fix that one column. Better, someone adds a rule to <code>CLAUDE.md</code> or a check that fails next time. Every future ticket gets the benefit, for every team.</p>
+<h2 id="who-does-what">Who does what</h2>
 <div class="table"><table>
 <thead>
 <tr>
 <th>Agents</th>
-<th>You</th>
+<th>Your people</th>
 </tr>
 </thead>
 <tbody>
@@ -32,28 +34,32 @@
 <td>Decide what's worth building</td>
 </tr>
 <tr>
-<td>Reproduce bugs, write tickets</td>
-<td>Set the rules and the architecture</td>
+<td>Reproduce bugs and write tickets</td>
+<td>Set the architecture and the rules</td>
 </tr>
 <tr>
 <td>Write the fix and its test</td>
-<td>Review changes that can do real damage</td>
+<td>Review changes that could do real damage</td>
 </tr>
 <tr>
 <td>First review, first round of QA</td>
-<td>Work out why an agent got stuck</td>
+<td>Work out why an agent got stuck, and fix the cause</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="three-things-to-remember">Three things to remember</h2>
-<ol>
-<li><strong>Agents guess, checks don't.</strong> Surround every agent with checks that give the same answer every time.</li>
-<li><strong>Review by damage, not by size.</strong> One line in the payment code needs you. Forty lines in a settings page may not.</li>
-<li><strong>Think two steps ahead.</strong> The question isn't whether this pattern is fine here. It's what happens when agents copy it a hundred times.</li>
-</ol>
+<h2 id="what-a-company-gets">What a company gets</h2>
+<ul>
+<li>Small bugs stop waiting behind big projects.</li>
+<li>Engineers get time for the work they never reach, like the schema nobody dares touch.</li>
+<li>Your rules live in files that get applied every time, not in one senior person's head.</li>
+</ul>
 <h2 id="what-it-wont-do">What it won't do</h2>
-<p>It won't tell you what to build, and it won't rescue a messy codebase. Agents work best in small modules with clear borders, same as people. If your tests are thin, start there.</p>
-<p>Next: <a href="02-the-line.html">The line</a></p></article></div></main>
+<ul>
+<li>It won't decide what to build.</li>
+<li>It won't rescue a codebase with no tests. It'll break it faster.</li>
+<li>It won't replace your engineers. Someone has to own the rules, the checks and the hard cases, and that takes good judgment.</li>
+</ul>
+<p>Next: <a href="02-are-you-ready.html">Is your company ready?</a></p></article></div></main>
 <footer><div class="wrap">The idea comes from <a href="https://www.youtube.com/watch?v=WOhJflEz3mY">software factory explained by a Senior Engineer</a> by theSeniorDev. This project isn't connected to them. <a href="https://github.com/arafatomer66/software-factory/blob/main/LICENSE">MIT license</a>.</div></footer>
 </body>
 </html>

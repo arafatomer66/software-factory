@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The line | Software Factory</title>
+<meta name="description" content="Every station, and the tools you already have for it">
+<meta property="og:title" content="The line | Software Factory">
+<meta property="og:description" content="Every station, and the tools you already have for it">
+<meta property="og:image" content="https://arafatomer66.github.io/software-factory/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top"><nav class="wrap" aria-label="Main"><a class="brand" href="../index.html">Software Factory</a><a href="../index.html#ready">Ready?</a><a href="../index.html#plan">90 days</a><a href="../index.html#cost">Cost</a><a href="../index.html#templates">Templates</a><a href="../guide/01-the-idea.html" aria-current="page">Guide</a><a href="https://github.com/arafatomer66/software-factory">GitHub</a></nav></header>
+<main><div class="wrap doc"><nav class="side" aria-label="Guide"><a href="01-the-idea.html">1. The idea</a><a href="02-are-you-ready.html">2. Is your company ready?</a><a href="03-people.html">3. People</a><a href="04-the-line.html" aria-current=page>4. The line</a><a href="05-the-checks.html">5. The checks</a><a href="06-risk-and-safety.html">6. Risk and safety</a><a href="07-set-it-up-on-github.html">7. Set it up on GitHub</a><a href="08-rollout-90-days.html">8. The 90 day plan</a><a href="09-cost-and-budget.html">9. Cost and budget</a><a href="10-measure-it.html">10. Measure it</a><a href="11-when-agents-get-stuck.html">11. When agents get stuck</a><a href="12-the-working-model.html">12. The working model</a></nav><article><h1 id="4-the-line">4. The line</h1>
+<p>Each station does one job and hands over something the next one can check. You probably own most of the tools already.</p>
+<p><img alt="The agentic software factory" src="../assets/factory.svg" /></p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Station</th>
+<th>What it does</th>
+<th>Use what you have</th>
+<th>Who owns it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Reports</strong></td>
+<td>Everything lands in one place</td>
+<td>GitHub Issues, Jira, Linear, Sentry, Slack, your help desk</td>
+<td>Support</td>
+</tr>
+<tr>
+<td><strong>1. Triage agent</strong></td>
+<td>Real, duplicate, or not a bug</td>
+<td>Coding agent with read only access</td>
+<td>Factory owner</td>
+</tr>
+<tr>
+<td><strong>2. Refinement agent</strong></td>
+<td>A short ticket with exact results to test</td>
+<td>Same agent, plus a browser tool to reproduce it</td>
+<td>Product</td>
+</tr>
+<tr>
+<td><strong>3. Prioritizer</strong></td>
+<td>What goes next, what needs a person</td>
+<td>Labels and simple rules, no AI needed</td>
+<td>Product</td>
+</tr>
+<tr>
+<td><strong>4. Implementer agent</strong></td>
+<td>A fix and a test on its own branch</td>
+<td>Claude Code or another coding agent</td>
+<td>Factory owner</td>
+</tr>
+<tr>
+<td><strong>5. Quality pipeline</strong></td>
+<td>Pass, or a list of problems</td>
+<td>Your CI: GitHub Actions, GitLab CI, Jenkins</td>
+<td>Factory owner</td>
+</tr>
+<tr>
+<td><strong>6. Pull request</strong></td>
+<td>One small change with proof</td>
+<td>GitHub, GitLab, Bitbucket</td>
+<td>Reviewers</td>
+</tr>
+<tr>
+<td><strong>7. AI reviewer</strong></td>
+<td>Looks for what tests can't see</td>
+<td>A second agent that starts fresh</td>
+<td>Factory owner</td>
+</tr>
+<tr>
+<td><strong>Risk check</strong></td>
+<td>Decides who has to approve</td>
+<td>Code owners and branch protection</td>
+<td>Security contact</td>
+</tr>
+<tr>
+<td><strong>8. Staging</strong></td>
+<td>Critical tests on the merged code</td>
+<td>Your staging environment</td>
+<td>Platform</td>
+</tr>
+<tr>
+<td><strong>9. QA agent</strong></td>
+<td>Uses the feature like a customer</td>
+<td>Agent with a browser, on staging only</td>
+<td>QA</td>
+</tr>
+<tr>
+<td><strong>10. Production</strong></td>
+<td>Ships it, and can undo it</td>
+<td>Your normal release</td>
+<td>Platform</td>
+</tr>
+</tbody>
+</table></div>
+<p>Build it from the middle out. Stations 4 to 6 give you value on their own. Add 7 next, then 1 to 3, and leave 9 for last.</p>
+<h2 id="blast-radius">Blast radius</h2>
+<p>That's how much can break if a change is wrong. It decides who has to approve, and it should come from <strong>the files that changed</strong>, not from what an agent says about them.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Usually</th>
+<th>Who approves</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Low</td>
+<td>Text, styling, one screen</td>
+<td>One reviewer. Later, maybe nobody</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td>Business rules, shared components, an API</td>
+<td>The team that owns the code</td>
+</tr>
+<tr>
+<td>High</td>
+<td>Payments, login, database, permissions, personal data</td>
+<td>Two people, one of them senior</td>
+</tr>
+</tbody>
+</table></div>
+<p>Anything you forgot to list counts as high. Your list goes in the <a href="https://github.com/arafatomer66/software-factory/blob/main/templates/risk-policy.md">risk policy</a>.</p>
+<h2 id="four-things-worth-copying">Four things worth copying</h2>
+<ul>
+<li><strong>The reviewer starts fresh.</strong> It never sees how the fix was made, so it can't be talked into the same mistake.</li>
+<li><strong>One branch per ticket.</strong> Half finished work never touches another ticket.</li>
+<li><strong>Main only moves after the checks pass.</strong> A failed change leaves it exactly as it was.</li>
+<li><strong>There's a kill switch.</strong> One setting stops the whole line, and everyone on call knows where it is.</li>
+</ul>
+<p>Next: <a href="05-the-checks.html">The checks</a></p></article></div></main>
+<footer><div class="wrap">The idea comes from <a href="https://www.youtube.com/watch?v=WOhJflEz3mY">software factory explained by a Senior Engineer</a> by theSeniorDev. This project isn't connected to them. <a href="https://github.com/arafatomer66/software-factory/blob/main/LICENSE">MIT license</a>.</div></footer>
+</body>
+</html>

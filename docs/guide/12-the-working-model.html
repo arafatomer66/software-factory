@@ -3,20 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Use it on your app | Software Factory</title>
-<meta name="description" content="Every setting, and what to watch for">
-<meta property="og:title" content="Use it on your app | Software Factory">
-<meta property="og:description" content="Every setting, and what to watch for">
+<title>The working model | Software Factory</title>
+<meta name="description" content="A small one to run and show people">
+<meta property="og:title" content="The working model | Software Factory">
+<meta property="og:description" content="A small one to run and show people">
 <meta property="og:image" content="https://arafatomer66.github.io/software-factory/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/icon.svg">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header class="top"><nav class="wrap" aria-label="Main"><a class="brand" href="../index.html">Software Factory</a><a href="../index.html#how">How it works</a><a href="../index.html#setup">Set up</a><a href="../index.html#cost">Cost</a><a href="../guide/01-the-idea.html" aria-current="page">Guide</a><a href="https://github.com/arafatomer66/software-factory">GitHub</a></nav></header>
-<main><div class="wrap doc"><nav class="side" aria-label="Guide"><a href="01-the-idea.html">1. The idea</a><a href="02-the-line.html">2. The line</a><a href="03-the-checks.html">3. The checks</a><a href="04-when-agents-get-stuck.html">4. When agents get stuck</a><a href="05-use-it-on-your-app.html" aria-current=page>5. Use it on your app</a></nav><article><h1 id="5-use-it-on-your-app">5. Use it on your app</h1>
-<h2 id="set-it-up">Set it up</h2>
-<p>The five steps are in the <a href="../index.html#setup">README</a>. These are the settings in <code>factory.json</code>:</p>
+<header class="top"><nav class="wrap" aria-label="Main"><a class="brand" href="../index.html">Software Factory</a><a href="../index.html#ready">Ready?</a><a href="../index.html#plan">90 days</a><a href="../index.html#cost">Cost</a><a href="../index.html#templates">Templates</a><a href="../guide/01-the-idea.html" aria-current="page">Guide</a><a href="https://github.com/arafatomer66/software-factory">GitHub</a></nav></header>
+<main><div class="wrap doc"><nav class="side" aria-label="Guide"><a href="01-the-idea.html">1. The idea</a><a href="02-are-you-ready.html">2. Is your company ready?</a><a href="03-people.html">3. People</a><a href="04-the-line.html">4. The line</a><a href="05-the-checks.html">5. The checks</a><a href="06-risk-and-safety.html">6. Risk and safety</a><a href="07-set-it-up-on-github.html">7. Set it up on GitHub</a><a href="08-rollout-90-days.html">8. The 90 day plan</a><a href="09-cost-and-budget.html">9. Cost and budget</a><a href="10-measure-it.html">10. Measure it</a><a href="11-when-agents-get-stuck.html">11. When agents get stuck</a><a href="12-the-working-model.html" aria-current=page>12. The working model</a></nav><article><h1 id="12-the-working-model">12. The working model</h1>
+<p>This repo has a small factory you can run on a laptop. It's there to <strong>show your team how the parts fit</strong>, not to install as your company's factory. For that, use <a href="07-set-it-up-on-github.html">Set it up on GitHub</a>.</p>
+<p>Good uses for it:</p>
+<ul>
+<li>A ten minute demo for your team or your boss. <code>python3 -m factory demo</code> is free and offline.</li>
+<li>Reading how a check works before you write your own. <a href="https://github.com/arafatomer66/software-factory/blob/main/factory/gates.py"><code>gates.py</code></a> is short.</li>
+<li>A trial on one real repo before you connect anything, using a copy of the code.</li>
+</ul>
+<h2 id="try-it-on-a-real-repo">Try it on a real repo</h2>
+<pre><code class="language-bash">python3 -m factory init ~/code/myapp        # adds factory.json and CLAUDE.md
+# fill both in, commit them, and put reports in a folder as 001.json, 002.json
+python3 -m factory run --app ~/code/myapp --issues ~/code/reports
+python3 -m factory status
+python3 -m factory approve T-001
+</code></pre>
+<p>It needs <a href="https://code.claude.com/docs">Claude Code</a> signed in, and uses your plan or API credit. A report looks like this:</p>
+<pre><code class="language-json">{ &quot;source&quot;: &quot;user&quot;, &quot;text&quot;: &quot;The coffee price says $5.5, it should say $5.50&quot; }
+</code></pre>
+<h2 id="settings">Settings</h2>
+<p>These are in <code>factory.json</code>:</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -39,7 +56,7 @@
 </tr>
 <tr>
 <td><code>auto_merge</code></td>
-<td>Risk levels that ship without you. Start with <code>[]</code></td>
+<td>Risk levels that ship without you. Start with <code>[]</code>, so nothing does</td>
 </tr>
 <tr>
 <td><code>protected</code></td>
@@ -110,19 +127,8 @@
 <li><strong>But your tests run code an agent wrote, on your machine.</strong> For anything beyond the demo, run the whole factory in a container with no production keys.</li>
 <li>Never give agents real customer data. Take a few heavy users, remove names and emails, and swap their text for filler of the same length.</li>
 </ul>
-<h2 id="a-build-order-for-a-real-team">A build order for a real team</h2>
-<ol>
-<li>A clear <code>CLAUDE.md</code>.</li>
-<li>The checks: lint, types, duplicates, dead code.</li>
-<li>End to end tests for the few flows that make you money.</li>
-<li>One command that starts the whole app with safe data.</li>
-<li>An implementer agent on small bugs. You merge everything.</li>
-<li>The AI reviewer, and before and after screenshots.</li>
-<li>Triage and refinement, connected to where your reports come in.</li>
-<li>Auto merge, last, and only for low blast radius.</li>
-</ol>
-<p>Agents come fifth on purpose. Without the checks they only make mistakes faster.</p>
-<p>Keep payments, login, database changes and anything that deletes data with a person.</p></article></div></main>
+<h2 id="what-it-leaves-out">What it leaves out</h2>
+<p>It builds one ticket at a time, reads reports from files, shows before and after as text, and "production" is a branch on your machine. It's been run on the demo shop with real agents, not yet on a big codebase.</p></article></div></main>
 <footer><div class="wrap">The idea comes from <a href="https://www.youtube.com/watch?v=WOhJflEz3mY">software factory explained by a Senior Engineer</a> by theSeniorDev. This project isn't connected to them. <a href="https://github.com/arafatomer66/software-factory/blob/main/LICENSE">MIT license</a>.</div></footer>
 </body>
 </html>

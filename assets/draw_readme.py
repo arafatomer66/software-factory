@@ -26,11 +26,11 @@ def banner():
         '<stop offset="1" stop-color="#0d1020" stop-opacity="0"/></radialGradient></defs>'
         '<rect width="1280" height="440" rx="22" fill="url(#g)"/>',
         text(70, 132, "Software Factory", 72, weight=800, extra='letter-spacing="-2"'),
-        text(72, 184, "Bug report in. Tested fix out.", 30, SOFT),
-        text(72, 222, "Agents do the work, checks catch the mistakes, you approve the risky parts.", 20, SOFT),
+        text(72, 184, "How to set one up in your company", 30, SOFT),
+        text(72, 222, "Agents do the repeat work, checks catch the mistakes, your people approve the risky parts.", 20, SOFT),
     ]
     stations = [("Triage", PURPLE), ("Ticket", PURPLE), ("Code", PURPLE), ("Checks", BLUE), ("Review", PURPLE),
-                ("You", RED), ("Staging", GREEN), ("Released", GREEN)]
+                ("Engineer", RED), ("Staging", GREEN), ("Released", GREEN)]
     step, y = 145, 335
     body.append(f'<path d="M92 {y}H{92 + step * 7}" stroke="#3a4066" stroke-width="3"/>')
     for i, (name, color) in enumerate(stations):
@@ -38,7 +38,7 @@ def banner():
         body.append(f'<circle cx="{x}" cy="{y}" r="20" fill="{BG}" stroke="{color}" stroke-width="3"/>'
                     f'<circle cx="{x}" cy="{y}" r="7" fill="{color}"/>')
         body.append(text(x, y + 52, name, 18, weight=600, extra='text-anchor="middle"'))
-    save("banner.svg", 1280, 440, "Software Factory. Bug report in, tested fix out.", SANS, body)
+    save("banner.svg", 1280, 440, "Software Factory. How to set one up in your company.", SANS, body)
 
 
 def terminal():

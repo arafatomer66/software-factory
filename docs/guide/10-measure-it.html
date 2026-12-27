@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Measure it | Software Factory</title>
+<meta name="description" content="Six numbers that matter">
+<meta property="og:title" content="Measure it | Software Factory">
+<meta property="og:description" content="Six numbers that matter">
+<meta property="og:image" content="https://arafatomer66.github.io/software-factory/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top"><nav class="wrap" aria-label="Main"><a class="brand" href="../index.html">Software Factory</a><a href="../index.html#ready">Ready?</a><a href="../index.html#plan">90 days</a><a href="../index.html#cost">Cost</a><a href="../index.html#templates">Templates</a><a href="../guide/01-the-idea.html" aria-current="page">Guide</a><a href="https://github.com/arafatomer66/software-factory">GitHub</a></nav></header>
+<main><div class="wrap doc"><nav class="side" aria-label="Guide"><a href="01-the-idea.html">1. The idea</a><a href="02-are-you-ready.html">2. Is your company ready?</a><a href="03-people.html">3. People</a><a href="04-the-line.html">4. The line</a><a href="05-the-checks.html">5. The checks</a><a href="06-risk-and-safety.html">6. Risk and safety</a><a href="07-set-it-up-on-github.html">7. Set it up on GitHub</a><a href="08-rollout-90-days.html">8. The 90 day plan</a><a href="09-cost-and-budget.html">9. Cost and budget</a><a href="10-measure-it.html" aria-current=page>10. Measure it</a><a href="11-when-agents-get-stuck.html">11. When agents get stuck</a><a href="12-the-working-model.html">12. The working model</a></nav><article><h1 id="10-measure-it">10. Measure it</h1>
+<p>Take these six numbers for the month before you start, then every month after. Your issue tracker and GitHub already have most of them.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Number</th>
+<th>How to get it</th>
+<th>Good sign</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Time from report to fix</strong></td>
+<td>Issue opened to change released, the middle value</td>
+<td>Going down</td>
+</tr>
+<tr>
+<td><strong>Merged as is</strong></td>
+<td>Agent fixes merged with small edits or none, out of all it made</td>
+<td>Going up</td>
+</tr>
+<tr>
+<td><strong>Undone</strong></td>
+<td>Released changes rolled back or fixed again within 14 days</td>
+<td>No higher than before</td>
+</tr>
+<tr>
+<td><strong>Review time</strong></td>
+<td>Pull request opened to approved</td>
+<td>Under a day</td>
+</tr>
+<tr>
+<td><strong>Stuck</strong></td>
+<td>Tickets that hit a limit and went to a person</td>
+<td>Going down</td>
+</tr>
+<tr>
+<td><strong>Cost per merged fix</strong></td>
+<td>All agent and CI cost ÷ fixes merged</td>
+<td>Steady or going down</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Undone is the one that can stop everything.</strong> If agent changes get undone more often than your team's own did, pause new work until you know why.</p>
+<h2 id="numbers-to-ignore">Numbers to ignore</h2>
+<ul>
+<li><strong>Lines of code.</strong> More isn't better, and agents write a lot.</li>
+<li><strong>Pull requests opened.</strong> Only the ones that ship and stay shipped count.</li>
+<li><strong>How much code is written by AI.</strong> It says nothing about whether customers are better off.</li>
+</ul>
+<p>Never use any of these to rank people. They'll start gaming the numbers, and you'll lose the only honest view you had.</p>
+<h2 id="a-monthly-page-for-the-boss">A monthly page for the boss</h2>
+<p>Six numbers, last month next to this month. One thing that went wrong and what you changed. One decision you need. The <a href="https://github.com/arafatomer66/software-factory/blob/main/templates/scorecard.md">scorecard</a> has the layout.</p>
+<p>If you use Claude Code, it can <a href="https://code.claude.com/docs/en/monitoring-usage">send cost and usage</a> to the monitoring tools you already have.</p>
+<p>Next: <a href="11-when-agents-get-stuck.html">When agents get stuck</a></p></article></div></main>
+<footer><div class="wrap">The idea comes from <a href="https://www.youtube.com/watch?v=WOhJflEz3mY">software factory explained by a Senior Engineer</a> by theSeniorDev. This project isn't connected to them. <a href="https://github.com/arafatomer66/software-factory/blob/main/LICENSE">MIT license</a>.</div></footer>
+</body>
+</html>
